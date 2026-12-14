@@ -31,6 +31,8 @@ open scoped Classical RealInnerProductSpace
 
 -- BEGIN SHARED DEFINITIONS
 
+section SharedDefinitions
+
 variable {V X ι : Type*}
 
 /-- The path `P_{v,u}` from `v` to `u` in `T`, as the set of its edges. In a tree the path is
@@ -113,6 +115,8 @@ def njUpdate (δ : ι → ι → ℝ) (x₁ x₂ : ι) (l : ℝ) (i : ι) : ℝ 
 def bionjObjective (δ : ι → ι → ℝ) (x₁ x₂ : ι) (l : ℝ) : ℝ :=
   ∑ i ∈ univ \ {x₁, x₂}, (l ^ 2 * δ x₁ i + l * (1 - l) * (δ x₁ i + δ x₂ i - δ x₁ x₂) +
     (1 - l) ^ 2 * δ x₂ i)
+
+end SharedDefinitions
 
 -- END SHARED DEFINITIONS
 
