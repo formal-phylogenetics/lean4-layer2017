@@ -211,16 +211,16 @@ theorem mds [Fintype X] (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (φ 
           (WithLp.toLp 2 fun i => M i y) = √(treeDist T w (φ x) (φ y)) := by
   sorry
 
-/-- Section 5: for a tree metric, when the taxa `x₁`, `x₂` joined into `v` form a generalized split
-(as a cherry does), `δ_{vi}(λ₁) − δ_{vi}(λ₂)` is independent of `i`, so that any choice of `λ` leads
-to the same tree topology. -/
-theorem any_lambda [Fintype X] {φ : X → V} (hT : IsPhyloTree T φ) (hw : ∀ e ∈ T.edgeSet, 0 < w e)
-    {x₁ x₂ : X} (hs : IsGeneralizedSplit T φ {x₁, x₂}) (l₁ l₂ : ℝ) {i j : X}
-    (hi : i ∉ ({x₁, x₂} : Set X)) (hj : j ∉ ({x₁, x₂} : Set X)) :
-    njUpdate (fun x y => treeDist T w (φ x) (φ y)) x₁ x₂ l₁ i -
-        njUpdate (fun x y => treeDist T w (φ x) (φ y)) x₁ x₂ l₂ i =
-      njUpdate (fun x y => treeDist T w (φ x) (φ y)) x₁ x₂ l₁ j -
-        njUpdate (fun x y => treeDist T w (φ x) (φ y)) x₁ x₂ l₂ j := by
+/-- Section 5: for a configuration `z` of the taxa whose squared distances are a tree metric, when
+the taxa `x₁`, `x₂` joined into `v` form a generalized split (as a cherry does),
+`δ̃_{vi}(λ₁) − δ̃_{vi}(λ₂)` is independent of `i`, where `δ̃_{vi}(λ) = ‖λz₁ + (1 − λ)z₂ − z_i‖²`. -/
+theorem any_lambda [Fintype X] {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {φ : X → V} (hT : IsPhyloTree T φ) (hw : ∀ e ∈ T.edgeSet, 0 < w e) {z : X → E}
+    (hz : ∀ x y, ‖z x - z y‖ ^ 2 = treeDist T w (φ x) (φ y)) {x₁ x₂ : X}
+    (hs : IsGeneralizedSplit T φ {x₁, x₂}) (l₁ l₂ : ℝ) {i j : X} (hi : i ∉ ({x₁, x₂} : Set X))
+    (hj : j ∉ ({x₁, x₂} : Set X)) :
+    ‖l₁ • z x₁ + (1 - l₁) • z x₂ - z i‖ ^ 2 - ‖l₂ • z x₁ + (1 - l₂) • z x₂ - z i‖ ^ 2 =
+      ‖l₁ • z x₁ + (1 - l₁) • z x₂ - z j‖ ^ 2 - ‖l₂ • z x₁ + (1 - l₂) • z x₂ - z j‖ ^ 2 := by
   sorry
 
 /-- Section 5: for dissimilarities `δ_{ij} = ‖z_i − z_j‖²` of points of a Euclidean space, with at

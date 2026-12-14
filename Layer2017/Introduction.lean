@@ -67,11 +67,6 @@ theorem rootCovariance_posDef {φ : X → V} (hT : IsPhyloTree T φ) (hw : ∀ e
 theorem not_posDef_doublyCentered [Nonempty X] (D : Matrix X X ℝ) : ¬ (doublyCentered D).PosDef := by
   sorry
 
-/-- The quartet tree of Figure 2: the taxa `0`, `1`, `2`, `3`, with `0` and `1` joined at the node
-`4`, `2` and `3` at the node `5`, and the edge between `4` and `5`. -/
-def quartet : SimpleGraph (Fin 6) :=
-  SimpleGraph.fromEdgeSet {s(0, 4), s(1, 4), s(2, 5), s(3, 5), s(4, 5)}
-
 /-- Footnote 1 (`fn:sigma-root`): `Σ` depends on the root location. On the quartet tree with unit
 edge lengths, the covariance of the taxa `0` and `1` is `0` with the root at `4` and `1` with the
 root at `5`. The matrix `H` is a function of `D` alone. -/

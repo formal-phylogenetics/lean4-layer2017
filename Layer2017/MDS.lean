@@ -22,6 +22,8 @@ and have centroid `0`; a small enough perturbation of `D` keeps `H` positive sem
 * `dist_columns_orthogonal_mul` (`sec4:rotation`): multiplying by `Q` preserves the distances.
 * `exists_posSemidef_of_near` (`sec4:perturb`): if the errors of an estimate `D̂` are small enough,
   `Ĥ = −½ F D̂ F` is positive semidefinite and the factorization still exists.
+* `dist_columns_sq` (`sec4:approx`): the columns of the factor then realize the squared distances
+  `D̂`, which approximate the tree distances: the configuration approximates the true one.
 -/
 
 @[expose] public noncomputable section
@@ -91,6 +93,15 @@ theorem exists_posSemidef_of_near (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 <
       (∀ x y, |Dhat x y - distMatrix T w φ x y| < ε) →
         (doublyCentered Dhat).PosSemidef ∧
           ∃ M : Matrix (Fin (Fintype.card X - 1)) X ℝ, doublyCentered Dhat = Mᵀ * M := by
+  sorry
+
+/-- Section 4 (`sec4:approx`): "This gives a point configuration approximating the true one". For a
+symmetric estimate `D̂` with zero diagonal, the columns of a factor `X̂` of `Ĥ = −½ F D̂ F` have the
+squared distances `D̂`; so, within `ε` of the tree distances, their squared distances are within `ε`
+of those of the true configuration. -/
+theorem dist_columns_sq {k : Type*} [Fintype k] {Dhat : Matrix X X ℝ} (hD : Dhat.IsSymm)
+    (h0 : ∀ x, Dhat x x = 0) {M : Matrix k X ℝ} (hM : doublyCentered Dhat = Mᵀ * M) (x y : X) :
+    dist (column M x) (column M y) ^ 2 = Dhat x y := by
   sorry
 
 end Layer2017

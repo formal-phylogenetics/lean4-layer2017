@@ -18,22 +18,24 @@ dissimilarities `δ_{ij} = ‖z_i − z_j‖²` of a point configuration:
   on `i`, and dropping it leads to the same topology (Gascuel 1994).
 * `dist_segmentPoint` (`sec5:segment`): `v` corresponds to the point `λz₁ + (1 − λ)z₂`, at proportion
   `λ` of the way from `z₂` to `z₁`.
-* `njUpdateTilde_sub`, `njUpdateTilde_sub_sub`, `njUpdateTilde_sub_eq` (`sec5:any-lambda`): for a
-  tree metric, `δ̃_{vi}(λ₁) − δ̃_{vi}(λ₂)` does not depend on `i`, so that any choice of `λ` leads to
+* `njUpdateTilde_sub`, `njUpdateTilde_sub_sub`, `njUpdateTilde_sub_eq`, `njUpdate_sub_eq`,
+  `isShift_join_lambda` (`sec5:any-lambda`): for a tree metric, `δ̃_{vi}(λ₁) − δ̃_{vi}(λ₂)` does not
+  depend on `i`, so that the matrices joined with any two values of `λ` differ by a shift, and lead to
   the same topology.
 * `bionjObjective_eq` (`sec5:f`): `f(λ) = ∑_i ‖λz₁ + (1 − λ)z₂ − z_i‖²`.
-* `bionjObjective_eq_centroid`, `hasDerivAt_bionjObjective`, `isMinOn_bionjObjective_iff`
+* `bionjObjective_eq_centroid`, `deriv_bionjObjective`, `isMinOn_bionjObjective_iff`
   (`sec5:centroid`): `f` and `f̃(λ) = ‖λz₁ + (1 − λ)z₂ − c‖²`, with `c` the centroid of the other
   points, have the same minimizer, their derivatives agreeing up to the factor `n − 2`.
 * `bionj_variance` (`sec5:variance`): the terms of `f` are the variances of the `δ_{vi}` in the model
   of Gascuel (1997).
-* `gObjective_eq`, `isMinOn_gObjective` (`sec5:g`): for a tree metric, the closest point of the
-  segment to the convex span of the other points is the closest point to their centroid, so BIONJ
-  and the third algorithm produce the same `λ`.
+* `gObjective_eq`, `isMinOn_gObjective`, `exists_isMinOn_gObjective` (`sec5:g`): for a tree
+  metric, the closest point of the segment to the convex span of the other points is the closest
+  point to their centroid, so BIONJ and the third algorithm produce the same `λ`.
 * `norm_sum_smul_eq` (`sec5:layer2014`): the objective `g` is expressed by the dissimilarities.
 * `inner_sub_eq_zero_of_split`, `fig3_not_orthogonal` (`fig:bionj`, Figure 3): the segment
-  `Ψ(x₁)Ψ(x₂)` is orthogonal to all directions of the polyhedron of the other taxa, but the segment
-  from `p` to the centroid need not be.
+  `Ψ(x₁)Ψ(x₂)` is orthogonal to all directions of the polyhedron of the other taxa; the caption says
+  so of the segment from `p` to the centroid too, which is false: on a quartet tree the dot product
+  is `1/2`.
 -/
 
 @[expose] public noncomputable section
@@ -114,9 +116,32 @@ theorem inner_sub_eq_zero_of_split {φ : X → V} (hT : IsPhyloTree T φ)
     (hj : j ∉ ({x₁, x₂} : Set X)) : ⟪z x₁ - z x₂, z i - z j⟫ = 0 := by
   sorry
 
+/-- Section 5 (`sec5:any-lambda`): for a tree metric, when `x₁` and `x₂` form a generalized split,
+`δ_{vi}(λ₁) − δ_{vi}(λ₂)` does not depend on `i`. -/
+theorem njUpdate_sub_eq {φ : X → V} (hT : IsPhyloTree T φ) (hw : ∀ e ∈ T.edgeSet, 0 < w e)
+    {x₁ x₂ : X} (hs : IsGeneralizedSplit T φ {x₁, x₂}) (l₁ l₂ : ℝ) {i j : X}
+    (hi : i ∉ ({x₁, x₂} : Set X)) (hj : j ∉ ({x₁, x₂} : Set X)) :
+    njUpdate (fun x y => treeDist T w (φ x) (φ y)) x₁ x₂ l₁ i -
+        njUpdate (fun x y => treeDist T w (φ x) (φ y)) x₁ x₂ l₂ i =
+      njUpdate (fun x y => treeDist T w (φ x) (φ y)) x₁ x₂ l₁ j -
+        njUpdate (fun x y => treeDist T w (φ x) (φ y)) x₁ x₂ l₂ j := by
+  sorry
+
+/-- Section 5 (`sec5:any-lambda`): for a tree metric, when `x₁` and `x₂` form a generalized split,
+the matrices obtained by joining them with two values of `λ` differ by a constant added to the
+dissimilarities of the new node, which keeps the later behavior of the criterion (Gascuel 1994):
+any choice of `λ` leads to the same tree topology. The new node takes the place of `x₁`. -/
+theorem isShift_join_lambda {φ : X → V} (hT : IsPhyloTree T φ) (hw : ∀ e ∈ T.edgeSet, 0 < w e)
+    {x₁ x₂ : X} (hs : IsGeneralizedSplit T φ {x₁, x₂}) (l₁ l₂ : ℝ) :
+    External.Gascuel1994.IsShift
+      (External.Gascuel1994.join (fun x y => treeDist T w (φ x) (φ y)) x₁ x₂ x₁ l₁)
+      (External.Gascuel1994.join (fun x y => treeDist T w (φ x) (φ y)) x₁ x₂ x₁ l₂)
+      (univ \ {x₂}) := by
+  sorry
+
 /-- Section 5 (`sec5:any-lambda`): for a dissimilarity that is a tree metric, when the joined taxa
 `x₁`, `x₂` form a generalized split (as a cherry does), `δ̃_{vi}(λ₁) − δ̃_{vi}(λ₂)` is independent of
-`i`, so that any choice of `λ` leads to the same tree topology. -/
+`i`. -/
 theorem njUpdateTilde_sub_eq {φ : X → V} (hT : IsPhyloTree T φ) (hw : ∀ e ∈ T.edgeSet, 0 < w e)
     {z : X → E} (hz : ∀ x y, ‖z x - z y‖ ^ 2 = treeDist T w (φ x) (φ y)) {x₁ x₂ : X}
     (hs : IsGeneralizedSplit T φ {x₁, x₂}) (l₁ l₂ : ℝ) {i j : X} (hi : i ∉ ({x₁, x₂} : Set X))
@@ -145,9 +170,9 @@ theorem bionjObjective_eq_centroid (z : ι → E) {x₁ x₂ : ι} (h : x₁ ≠
       ((Fintype.card ι : ℝ) - 2) * centroidObjective z x₁ x₂ l + C := by
   sorry
 
-/-- Section 5 (`sec5:centroid`): the derivatives of `f` and `f̃` are the same up to the positive
-constant factor `n − 2`. -/
-theorem hasDerivAt_bionjObjective (z : ι → E) {x₁ x₂ : ι} (h : x₁ ≠ x₂) (l : ℝ) :
+/-- Section 5 (`sec5:centroid`): the derivatives of `f` and `f̃` are the same up to the constant factor
+`n − 2`, positive when there are at least three taxa. -/
+theorem deriv_bionjObjective (z : ι → E) {x₁ x₂ : ι} (h : x₁ ≠ x₂) (l : ℝ) :
     deriv (bionjObjective (sqDist z) x₁ x₂) l =
       ((Fintype.card ι : ℝ) - 2) * deriv (centroidObjective z x₁ x₂) l := by
   sorry
@@ -204,21 +229,41 @@ theorem isMinOn_gObjective {φ : X → V} (hT : IsPhyloTree T φ) (hw : ∀ e �
     IsMinOn (centroidObjective z x₁ x₂) (Set.Icc 0 1) l := by
   sorry
 
+/-- Section 5 (`sec5:g`), conversely: a `λ` that minimizes `f̃` on `[0, 1]` is the `λ` of a minimizer
+of `g` over `λ ∈ [0, 1]` and the weights `μ`. -/
+theorem exists_isMinOn_gObjective {φ : X → V} (hT : IsPhyloTree T φ)
+    (hw : ∀ e ∈ T.edgeSet, 0 < w e) {z : X → E}
+    (hz : ∀ x y, ‖z x - z y‖ ^ 2 = treeDist T w (φ x) (φ y)) {x₁ x₂ : X}
+    (hs : IsGeneralizedSplit T φ {x₁, x₂}) (hn : 3 ≤ Fintype.card X) {l : ℝ}
+    (hl : l ∈ Set.Icc (0 : ℝ) 1) (hmin : IsMinOn (centroidObjective z x₁ x₂) (Set.Icc 0 1) l) :
+    ∃ μ, IsRestWeights x₁ x₂ μ ∧ ∀ l' ∈ Set.Icc (0 : ℝ) 1, ∀ μ', IsRestWeights x₁ x₂ μ' →
+      gObjective z x₁ x₂ l μ ≤ gObjective z x₁ x₂ l' μ' := by
+  sorry
+
 /-- Section 5 (`sec5:layer2014`, after Layer 2014): the objective `g` is expressed by the
 dissimilarities: for weights `a` with `∑ a_k = 0`, `‖∑ a_k z_k‖² = −½ ∑_{k,l} a_k a_l δ_{kl}`. -/
 theorem norm_sum_smul_eq (z : ι → E) (a : ι → ℝ) (ha : ∑ k, a k = 0) :
     ‖∑ k, a k • z k‖ ^ 2 = -(1 / 2) * ∑ k, ∑ l, a k * a l * sqDist z k l := by
   sorry
 
+/-- The lengths of the tree of `fig3_not_orthogonal`: `2` on the edge to the taxon `3`, `1` elsewhere. -/
+def fig3Length : Sym2 (Fin 6) → ℝ := fun e => if e = s(3, 5) then 2 else 1
+
+/-- The taxa `0, 1, 2, 3` of the quartet tree, as its nodes. -/
+def quartetTaxon : Fin 4 → Fin 6 := Fin.castLE (by decide)
+
 /-- Figure 3 (`fig:bionj`): the segment from `p` to the centroid `c` need not be orthogonal to the
-directions of the polyhedron of the other taxa. On the tree with the cherry `{0, 1}` joined at the
-node `4`, the cherry `{2, 3}` at the node `5` and the edge from `4` to `5`, with all lengths `1` but
-`2` on the edge to `3`, the configuration `Ψ_4`, the point `p` closest to the centroid `c` of `Ψ(2)`
-and `Ψ(3)` satisfies `(p − c) · (Ψ(2) − Ψ(3)) = 1/2`. -/
+directions of the polyhedron of the other taxa, unlike the segment `Ψ(x₁)Ψ(x₂)`. On the quartet tree,
+with the cherry `{0, 1}` joined at the node `4` and the lengths `fig3Length`, the configuration
+`Ψ_4` of the taxa has `p` at `λ = 1/2`, and `(p − c) · (Ψ(2) − Ψ(3)) = 1/2`. -/
 theorem fig3_not_orthogonal :
-    ∃ (k : ℕ) (z : Fin 4 → EuclideanSpace ℝ (Fin k)) (l : ℝ),
-      IsMinOn (centroidObjective z 0 1) (Set.Icc 0 1) l ∧
-      ⟪segmentPoint z 0 1 l - centroidRest z 0 1, z 2 - z 3⟫ ≠ 0 := by
+    IsPhyloTree quartet quartetTaxon ∧ IsGeneralizedSplit quartet quartetTaxon {0, 1} ∧
+      IsMinOn (centroidObjective (sqrtEmbedding quartet fig3Length 4 ∘ quartetTaxon) 0 1)
+        (Set.Icc 0 1) (1 / 2) ∧
+      ⟪segmentPoint (sqrtEmbedding quartet fig3Length 4 ∘ quartetTaxon) 0 1 (1 / 2) -
+          centroidRest (sqrtEmbedding quartet fig3Length 4 ∘ quartetTaxon) 0 1,
+        sqrtEmbedding quartet fig3Length 4 (quartetTaxon 2) -
+          sqrtEmbedding quartet fig3Length 4 (quartetTaxon 3)⟫ = 1 / 2 := by
   sorry
 
 end Layer2017

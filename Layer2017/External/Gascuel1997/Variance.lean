@@ -16,8 +16,10 @@ variances are tree-like, so that (its Eq. (8)) `cov_{1i,2i} = ½ (v_{1i} + v_{2i
 variances may be estimated by the dissimilarities.
 
 * `variance_center`: `Var(λ δ_{1i} + (1 − λ) δ_{2i}) = λ² v_{1i} + (1 − λ)² v_{2i} + 2λ(1 − λ) cov_{1i,2i}`.
-* `variance_center_model` (`gascuel1997:eq:8`): with Eq. (8), it is
-  `λ² v_{1i} + λ(1 − λ)(v_{1i} + v_{2i} − v_{12}) + (1 − λ)² v_{2i}`.
+* `variance_center_model` (`gascuel1997:objective`): with Eq. (8), each term of the quantity that
+  BIONJ minimizes (before its Eq. (5)) is `λ² v_{1i} + λ(1 − λ)(v_{1i} + v_{2i} − v_{12}) +
+  (1 − λ)² v_{2i}`. In the model the variances are estimated by `δ_{ij}/s`, with `s` the length of
+  the sequences; the factor does not change the minimizing `λ`.
 -/
 
 @[expose] public noncomputable section
@@ -35,9 +37,9 @@ theorem variance_center {Y₁ Y₂ : Ω → ℝ} (h₁ : MemLp Y₁ 2 P) (h₂ :
       l ^ 2 * variance Y₁ P + (1 - l) ^ 2 * variance Y₂ P + 2 * l * (1 - l) * covariance Y₁ Y₂ P := by
   sorry
 
-/-- **Gascuel (1997), Eq. (8)** (`gascuel1997:eq:8`): when the covariance is
-`cov_{1i,2i} = ½ (v_{1i} + v_{2i} − v_{12})`, the variance of `δ_{ci}` is
-`λ² v_{1i} + λ(1 − λ)(v_{1i} + v_{2i} − v_{12}) + (1 − λ)² v_{2i}`. -/
+/-- **Gascuel (1997)**, the quantity minimized by BIONJ with its Eq. (8) (`gascuel1997:objective`):
+when the covariance is `cov_{1i,2i} = ½ (v_{1i} + v_{2i} − v_{12})` (Eq. (8)), the variance of
+`δ_{ci}` is `λ² v_{1i} + λ(1 − λ)(v_{1i} + v_{2i} − v_{12}) + (1 − λ)² v_{2i}`. -/
 theorem variance_center_model {Y₁ Y₂ : Ω → ℝ} (h₁ : MemLp Y₁ 2 P) (h₂ : MemLp Y₂ 2 P)
     {v₁ v₂ v₁₂ : ℝ} (hv₁ : variance Y₁ P = v₁) (hv₂ : variance Y₂ P = v₂)
     (hcov : covariance Y₁ Y₂ P = (v₁ + v₂ - v₁₂) / 2) (l : ℝ) :

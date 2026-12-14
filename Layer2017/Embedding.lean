@@ -148,7 +148,14 @@ theorem sum_edgeSet_ite (S : Finset (Sym2 V)) (hS : ∀ e ∈ S, e ∈ T.edgeSet
 
 /-- **Theorem 1** (`thm:subpath`), Eq. (1): `(Ψ_v(v₂) − Ψ_v(v₁)) · (Ψ_v(v₄) − Ψ_v(v₃))` is
 `∑_{e ∈ P} w(e)`, where `P = P_{v₁,v₂} ∩ P_{v₃,v₄}`, if the common subpath is oriented in the same
-direction in both paths, and `−∑_{e ∈ P} w(e)` if oppositely oriented. -/
+direction in both paths, and `−∑_{e ∈ P} w(e)` if oppositely oriented.
+
+The proof is the paper's: a coordinate nonzero in both vectors comes from an edge `e ∈ P` (Lemma 1)
+and has absolute value `√w(e)` in both, with the same sign in both. The paper gives the sign as
+"positive if `e` falls before `v'` in `P`, and negative if after", with `v'` the node of `P` closest
+to `v`; it is the reverse [sic], since an edge before `v'` lies on `P_{v,v₁}`. The proof determines
+the sign by the side of `e` that contains `v` (`coord_of_mem_pathDarts`), which is the same
+statement. -/
 theorem theorem1 (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v v₁ v₂ v₃ v₄ : V) :
     ((∀ d ∈ pathDarts T v₁ v₂, d.edge ∈ pathEdges T v₃ v₄ → d ∈ pathDarts T v₃ v₄) →
       ⟪sqrtEmbedding T w v v₂ - sqrtEmbedding T w v v₁,

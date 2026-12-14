@@ -57,8 +57,8 @@ theorem njCriterion_of_isShift {δ δ' : ι → ι → ℝ} {S : Finset ι} (h :
     ∃ C : ℝ, ∀ i ∈ S, ∀ j ∈ S, i ≠ j → njCriterion δ' S i j = njCriterion δ S i j + C := by
   sorry
 
-/-- **Gascuel (1994)**, as Layer and Rhodes quote it: adding a constant to the dissimilarities of one
-node changes every value of the criterion by `−2c`. -/
+/-- **Gascuel (1994)**, as Layer and Rhodes quote it (`gascuel1994:shift`): adding a constant to the
+dissimilarities of one node changes every value of the criterion by `−2c`. -/
 theorem njCriterion_addConst (δ : ι → ι → ℝ) {S : Finset ι} {v : ι} (hv : v ∈ S) (c : ℝ) {i j : ι}
     (hi : i ∈ S) (hj : j ∈ S) (hij : i ≠ j) :
     njCriterion (addConst δ v c) S i j = njCriterion δ S i j - 2 * c := by

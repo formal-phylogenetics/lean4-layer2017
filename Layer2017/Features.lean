@@ -17,6 +17,9 @@ public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
   trees have no edge in common, the affine spans of `Ψ(L₁)` and `Ψ(L₂)` are orthogonal, and the
   vectors `Ψ(v₁) − Ψ(w₁)`, `Ψ(v₂) − Ψ(w₂)` form acute or right angles, all three or none.
 * `angle_le_pi_div_two` (`sec3:no-obtuse`): no angle at a point of the configuration is obtuse.
+* `inner_ge_of_sep`, `angle_lt_pi_div_two_of_sep` (`fig:tet`, Figure 2 and the text before
+  Theorem 3): across the split of an edge `e`, the vectors `Ψ(x₁) − Ψ(x₃)`, `Ψ(x₂) − Ψ(x₄)` have dot
+  product at least `w(e)`, so they form an acute angle.
 * `spanEdges_disjoint_of_isGeneralizedSplit` (`sec3:gen-split`): the two sides of a generalized
   split have minimal spanning trees with no edge in common.
 * `corollary1` (`cor:ortho`, Corollary 1): `X₁ | X₂` is a generalized split exactly when the affine
@@ -63,6 +66,29 @@ dimension at least five. -/
 theorem card_le_of_configuration (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (L : Finset V)
     {k : ℕ} (y : L → EuclideanSpace ℝ (Fin k)) (hy : ∀ a b, dist (y a) (y b) = √(treeDist T w a b)) :
     L.card ≤ k + 1 := by
+  sorry
+
+/-- The quartet tree of Figure 2: the taxa `0`, `1`, `2`, `3`, with `0` and `1` joined at the node
+`4`, `2` and `3` at the node `5`, and the edge between `4` and `5`. -/
+def quartet : SimpleGraph (Fin 6) :=
+  SimpleGraph.fromEdgeSet {s(0, 4), s(1, 4), s(2, 5), s(3, 5), s(4, 5)}
+
+/-- **Figure 2** (`fig:tet`), and the text before Theorem 3: "any pair such as `Ψ(x₁)Ψ(x₃)` and
+`Ψ(x₂)Ψ(x₄)` form an acute angle". When the edge `e` separates `x₁` and `x₂` from `x₃` and `x₄`,
+the dot product of `Ψ(x₁) − Ψ(x₃)` and `Ψ(x₂) − Ψ(x₄)` is at least `w(e)`. -/
+theorem inner_ge_of_sep (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v : V) {e : Sym2 V}
+    (he : e ∈ T.edgeSet) {x₁ x₂ x₃ x₄ : V} (h₁₂ : ¬ Sep T e x₁ x₂) (h₃₄ : ¬ Sep T e x₃ x₄)
+    (h₁₃ : Sep T e x₁ x₃) :
+    w e ≤ ⟪sqrtEmbedding T w v x₁ - sqrtEmbedding T w v x₃,
+      sqrtEmbedding T w v x₂ - sqrtEmbedding T w v x₄⟫ := by
+  sorry
+
+/-- **Figure 2** (`fig:tet`): across the split of an edge, the vectors form an acute angle. -/
+theorem angle_lt_pi_div_two_of_sep (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v : V)
+    {e : Sym2 V} (he : e ∈ T.edgeSet) {x₁ x₂ x₃ x₄ : V} (h₁₂ : ¬ Sep T e x₁ x₂)
+    (h₃₄ : ¬ Sep T e x₃ x₄) (h₁₃ : Sep T e x₁ x₃) :
+    angle (sqrtEmbedding T w v x₁ - sqrtEmbedding T w v x₃)
+      (sqrtEmbedding T w v x₂ - sqrtEmbedding T w v x₄) < π / 2 := by
   sorry
 
 /-- **Theorem 3** (`thm:ortho`): for disjoint sets of nodes `L₁` and `L₂`, the following are

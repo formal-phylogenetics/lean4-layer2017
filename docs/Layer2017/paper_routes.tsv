@@ -1,0 +1,50 @@
+# The routes of Layer, Rhodes (J. Math. Biol. 74 (2017) 99-111): which results each argument uses.
+# Columns: label, environment, the paper argues it (1/0), results used.
+# Labels of numbered results are those of the arXiv TeX source (1605.01039); the published version numbers them
+# Definition 1, Lemma 1, Theorem 1, Proposition 1, Theorem 2, Theorem 3, Corollary 1. Claims outside numbered
+# environments have labels of their own, named after their place: def, ex, sec2-sec5, fig (captions), fn (footnote 1),
+# intro, concl. `gascuel1994:` and `gascuel1997:` mark the results of Gascuel (1994) and of BIONJ (Gascuel 1997).
+ex:3leaf	example	1
+lem:posneglemma	lemma	1
+thm:subpath	theorem	1	lem:posneglemma
+sec2:base-independent	claim	1	thm:subpath
+prop:diffv	proposition	1	lem:posneglemma
+sec2:choices	claim	1	prop:diffv
+sec2:config	claim	1	thm:subpath
+intro:config	claim	1	thm:subpath
+thm:dimcor	theorem	1
+sec3:congruent	claim	1	thm:dimcor
+fig:tet	claim	1	thm:dimcor
+thm:ortho	theorem	1	thm:subpath
+sec3:no-obtuse	claim	1	thm:ortho
+sec3:gen-split	claim	0
+cor:ortho	corollary	1	thm:ortho,sec3:gen-split
+sec3:four-point	claim	0
+sec3:determine	claim	0
+fn:mds	claim	0
+sec4:psd	claim	1	thm:subpath,fn:mds
+sec4:factor	claim	1	sec4:psd
+sec4:unique-Q	claim	1
+sec4:columns	claim	1
+sec4:centroid	claim	1
+sec4:rotation	claim	1
+sec4:perturb	claim	0
+sec4:approx	claim	1
+fn:sigma	claim	0
+fn:sigma-pd	claim	0
+fn:h-not-pd	claim	0
+fn:sigma-root	claim	0
+fn:h-eq	claim	0
+concl:pca	claim	1	thm:dimcor
+gascuel1994:shift	claim	0
+gascuel1997:objective	claim	0
+sec5:dvi	claim	1
+sec5:drop	claim	1	gascuel1994:shift
+sec5:segment	claim	1
+sec5:any-lambda	claim	1	thm:ortho
+sec5:f	claim	1
+sec5:centroid	claim	1	sec5:f
+sec5:variance	claim	1	gascuel1997:objective
+sec5:g	claim	1	cor:ortho
+sec5:layer2014	claim	0
+fig:bionj	claim	0

@@ -19,6 +19,8 @@ tree metric `Phylogenetics.treeMetric`.
   (`isUnrootedTree_splitFamily`).
 * `treeDist_eq_treeMetric`: the tree distance between two taxa is the library's tree metric of the
   splits.
+* `splitFamily_eq_of_treeDist_eq` (`sec3:determine`): the distances between the taxa determine the
+  splits of the tree and their lengths.
 -/
 
 @[expose] public noncomputable section
@@ -36,8 +38,9 @@ theorem edgeSide_eq (T : SimpleGraph V) (φ : X → V) (e : Sym2 V) (x : X) :
 theorem splitSides_eq (T : SimpleGraph V) (φ : X → V) :
     splitSides T φ = Phylogenetics.SplitsEquivalence.splitSides T φ := rfl
 
-/-- A phylogenetic tree with no node of degree two is an `X`-tree of the library. -/
-theorem IsPhyloTree.isXTree (hT : IsPhyloTree T φ) (h2 : ∀ v, T.degree v ≠ 2) :
+/-- A phylogenetic tree on a nonempty set of taxa with no node of degree two is an `X`-tree of the
+library. -/
+theorem IsPhyloTree.isXTree [Nonempty X] (hT : IsPhyloTree T φ) (h2 : ∀ v, T.degree v ≠ 2) :
     Phylogenetics.SplitsEquivalence.IsXTree T φ := by
   sorry
 
@@ -63,6 +66,19 @@ theorem isUnrootedTree_splitFamily (hT : IsPhyloTree T φ) (hX : 2 ≤ Fintype.c
 with its length. -/
 theorem treeDist_eq_treeMetric (hT : IsPhyloTree T φ) (w : Sym2 V → ℝ) (x y : X) :
     treeDist T w (φ x) (φ y) = Phylogenetics.treeMetric (splitFamily T φ) (splitWeight T φ w) x y := by
+  sorry
+
+/-- Section 3 (`sec3:determine`): the distances between the taxa "determine the full tree": two
+phylogenetic trees on at least two taxa, with positive edge lengths and the same distances between
+the taxa, have the same splits, of the same lengths. The proof is the library's uniqueness theorem
+(`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`, which it attributes to Buneman 1971). -/
+theorem splitFamily_eq_of_treeDist_eq {V' : Type*} [Fintype V'] {T' : SimpleGraph V'} {φ' : X → V'}
+    (hT : IsPhyloTree T φ) (hT' : IsPhyloTree T' φ') (hX : 2 ≤ Fintype.card X)
+    {w : Sym2 V → ℝ} {w' : Sym2 V' → ℝ} (hw : ∀ e ∈ T.edgeSet, 0 < w e)
+    (hw' : ∀ e ∈ T'.edgeSet, 0 < w' e)
+    (h : ∀ x y, treeDist T w (φ x) (φ y) = treeDist T' w' (φ' x) (φ' y)) :
+    splitFamily T φ = splitFamily T' φ' ∧
+      ∀ A ∈ splitFamily T φ, splitWeight T φ w A = splitWeight T' φ' w' A := by
   sorry
 
 end Layer2017
