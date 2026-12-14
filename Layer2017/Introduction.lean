@@ -1,6 +1,7 @@
 module
 
 public import Layer2017.MDS
+public import Layer2017.Quartet
 
 /-!
 # Section 1: Introduction, and its footnote on de Vienne et al. (2011)
@@ -71,8 +72,8 @@ theorem not_posDef_doublyCentered [Nonempty X] (D : Matrix X X ℝ) : ¬ (doubly
 edge lengths, the covariance of the taxa `0` and `1` is `0` with the root at `4` and `1` with the
 root at `5`. The matrix `H` is a function of `D` alone. -/
 theorem rootCovariance_ne :
-    rootCovariance quartet (fun _ => 1) 4 (Fin.castLE (by decide : 4 ≤ 6)) 0 1 = 0 ∧
-      rootCovariance quartet (fun _ => 1) 5 (Fin.castLE (by decide : 4 ≤ 6)) 0 1 = 1 := by
+    rootCovariance quartet (fun _ => 1) 4 quartetTaxon 0 1 = 0 ∧
+      rootCovariance quartet (fun _ => 1) 5 quartetTaxon 0 1 = 1 := by
   sorry
 
 /-- Footnote 1 (`fn:h-eq`): the correct relationship `H = F Σ F`, for any root. -/

@@ -1,6 +1,7 @@
 module
 
 public import Layer2017.Features
+public import Layer2017.Quartet
 public import Layer2017.External.Gascuel1994.Criterion
 public import Layer2017.External.Gascuel1997.Variance
 public import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -248,9 +249,6 @@ theorem norm_sum_smul_eq (z : ι → E) (a : ι → ℝ) (ha : ∑ k, a k = 0) :
 
 /-- The lengths of the tree of `fig3_not_orthogonal`: `2` on the edge to the taxon `3`, `1` elsewhere. -/
 def fig3Length : Sym2 (Fin 6) → ℝ := fun e => if e = s(3, 5) then 2 else 1
-
-/-- The taxa `0, 1, 2, 3` of the quartet tree, as its nodes. -/
-def quartetTaxon : Fin 4 → Fin 6 := Fin.castLE (by decide)
 
 /-- Figure 3 (`fig:bionj`): the segment from `p` to the centroid `c` need not be orthogonal to the
 directions of the polyhedron of the other taxa, unlike the segment `Ψ(x₁)Ψ(x₂)`. On the quartet tree,
