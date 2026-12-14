@@ -37,7 +37,7 @@ dissimilarities `δ_{ij} = ‖z_i − z_j‖²` of a point configuration:
 * `inner_sub_eq_zero_of_split`, `fig3_not_orthogonal` (`fig:bionj`, Figure 3): the segment
   `Ψ(x₁)Ψ(x₂)` is orthogonal to all directions of the polyhedron of the other taxa; the caption says
   so of the segment from `p` to the centroid too, which is false: on a quartet tree the dot product
-  is `1/2`.
+  is `1/2`, computed from the Gram matrix of `Ψ_4` (`inner_sqrtEmbedding`).
 -/
 
 @[expose] public noncomputable section
