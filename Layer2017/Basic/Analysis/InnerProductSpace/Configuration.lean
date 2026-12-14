@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
 
 /-!
 # Finite configurations of points in a real inner product space
@@ -14,6 +15,8 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
   together.
 * `AffineIndependent.of_forall_dist_eq`: two families with the same pairwise distances are affinely
   independent together.
+* `existsUnique_isometryEquiv_of_dist_eq`: two configurations of `n + 1` points with the same
+  pairwise distances in an `n`-dimensional space, affinely independent, differ by a unique isometry.
 -/
 
 @[expose] public section
@@ -119,3 +122,68 @@ theorem AffineIndependent.of_forall_dist_eq {ι : Type*} [Finite ι] {p : ι →
       ring
     simp only [vsub_eq_sub]
     rw [hgram, hgram', h, h, h]
+
+/-- Two configurations of `n + 1` points with the same pairwise distances in an `n`-dimensional real
+inner product space, the first affinely independent, are obtained from each other by a unique
+isometry of the space. -/
+theorem existsUnique_isometryEquiv_of_dist_eq [FiniteDimensional ℝ E] {ι : Type*} [Fintype ι]
+    {n : ℕ} (hE : finrank ℝ E = n) (hn : Fintype.card ι = n + 1) {p q : ι → E}
+    (hp : AffineIndependent ℝ p) (h : ∀ i j, dist (q i) (q j) = dist (p i) (p j)) :
+    ∃! f : E ≃ᵢ E, ∀ i, f (p i) = q i := by
+  classical
+  have hspan : affineSpan ℝ (Set.range p) = ⊤ :=
+    hp.affineSpan_eq_top_iff_card_eq_finrank_add_one.2 (by rw [hn, hE])
+  obtain ⟨i₀⟩ : Nonempty ι := Fintype.card_pos_iff.1 (by omega)
+  refine existsUnique_of_exists_of_unique ?_ ?_
+  · -- the differences from `p i₀` form a basis; the linear map sending them to the differences
+    -- from `q i₀` preserves their inner products, so it is an isometry
+    let u : {i // i ≠ i₀} → E := fun i => p i - p i₀
+    let v : {i // i ≠ i₀} → E := fun i => q i - q i₀
+    have hu : LinearIndependent ℝ u := (affineIndependent_iff_linearIndependent_vsub ℝ p i₀).1 hp
+    have hcard : Fintype.card {i // i ≠ i₀} = finrank ℝ E := by
+      rw [Fintype.card_subtype_compl, Fintype.card_subtype_eq, hn, hE]
+      omega
+    let b := basisOfLinearIndependentOfCardEqFinrank' u hu hcard
+    have key : ∀ (r : ι → E) (a c : ι), inner ℝ (r a - r i₀) (r c - r i₀) =
+        (dist (r a) (r i₀) ^ 2 + dist (r c) (r i₀) ^ 2 - dist (r a) (r c) ^ 2) / 2 := by
+      intro r a c
+      rw [dist_eq_norm, dist_eq_norm, dist_eq_norm]
+      have := norm_sub_sq_real (r a - r i₀) (r c - r i₀)
+      rw [show r a - r i₀ - (r c - r i₀) = r a - r c by abel] at this
+      linarith
+    have hgram : ∀ i j, inner ℝ (v i) (v j) = inner ℝ (u i) (u j) := fun i j => by
+      simp only [v, u, key, h]
+    let L : E →ₗ[ℝ] E := b.constr ℝ v
+    have hL : ∀ i, L (u i) = v i := fun i => by
+      have h₁ : b i = u i := by simp [b]
+      rw [← h₁]
+      exact b.constr_basis ℝ v i
+    have hinner : ∀ x y, inner ℝ (L x) (L y) = inner ℝ x y := by
+      intro x y
+      rw [← b.sum_repr x, ← b.sum_repr y]
+      simp only [map_sum, map_smul, sum_inner, inner_sum, real_inner_smul_left,
+        real_inner_smul_right, b, coe_basisOfLinearIndependentOfCardEqFinrank', hL, hgram]
+    let Le : E ≃ₗᵢ[ℝ] E := (L.isometryOfInner hinner).toLinearIsometryEquiv rfl
+    let f : E ≃ᵃⁱ[ℝ] E := (AffineIsometryEquiv.vaddConst ℝ (p i₀)).symm.trans
+      (Le.toAffineIsometryEquiv.trans (AffineIsometryEquiv.vaddConst ℝ (q i₀)))
+    have hf : ∀ x, f x = L (x - p i₀) + q i₀ := fun x => rfl
+    refine ⟨f.toIsometryEquiv, fun i => ?_⟩
+    change f (p i) = q i
+    rw [hf]
+    by_cases hi : i = i₀
+    · subst hi
+      simp
+    · have := hL ⟨i, hi⟩
+      simp only [u, v] at this
+      rw [this, sub_add_cancel]
+  · -- isometries are affine (Mazur–Ulam), and affine maps agreeing on a spanning set are equal
+    intro f g hf hg
+    have h₁ : f.toRealAffineIsometryEquiv.toAffineEquiv.toAffineMap =
+        g.toRealAffineIsometryEquiv.toAffineEquiv.toAffineMap :=
+      AffineMap.ext_on hspan (by
+        rintro _ ⟨i, rfl⟩
+        change f (p i) = g (p i)
+        rw [hf i, hg i])
+    ext x
+    have := congrArg (fun F : E →ᵃ[ℝ] E => F x) h₁
+    simpa using this
