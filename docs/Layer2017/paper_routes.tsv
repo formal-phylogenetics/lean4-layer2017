@@ -1,9 +1,11 @@
 # The routes of Layer, Rhodes (J. Math. Biol. 74 (2017) 99-111): which results each argument uses.
 # Columns: label, environment, the paper argues it (1/0), results used.
-# Labels of numbered results are those of the arXiv TeX source (1605.01039); the published version numbers them
-# Definition 1, Lemma 1, Theorem 1, Proposition 1, Theorem 2, Theorem 3, Corollary 1. Claims outside numbered
-# environments have labels of their own, named after their place: def, ex, sec2-sec5, fig (captions), fn (footnote 1),
-# intro, concl. `gascuel1994:` and `gascuel1997:` mark the results of Gascuel (1994) and of BIONJ (Gascuel 1997).
+# The labels of the lemma, the theorems, the proposition and the corollary are those of the arXiv TeX source
+# (1605.01039); the published version numbers the results Definition 1, Lemma 1, Theorem 1, Proposition 1, Theorem 2,
+# Theorem 3, Corollary 1. Definition 1, which has no label in the TeX source, and the other claims have labels of their
+# own, named after their place: def, ex, sec2-sec5, fig (captions), fn (footnote 1), intro, concl. `gascuel1994:` and
+# `gascuel1997:` mark the results of Gascuel (1994) and of BIONJ (Gascuel 1997).
+def:sqrt	definition	0
 ex:3leaf	example	1
 lem:posneglemma	lemma	1
 thm:subpath	theorem	1	lem:posneglemma

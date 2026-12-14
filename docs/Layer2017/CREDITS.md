@@ -14,7 +14,9 @@ How this formalization was made, from the run log and the session transcripts.
   [lean4-phylogenetics](https://github.com/formal-phylogenetics/lean4-phylogenetics).
 - Review: no person has reviewed the proofs. An independent agent (`claude-opus-5-5`) checked the
   statements and the Challenge against the paper before the proofs were written; its corrections
-  were applied before the statements were committed as the baseline.
+  were applied before the statements were committed as the baseline. Another independent agent
+  (`claude-opus-5-5`) reviewed the report once it was complete; its fixes were applied to the
+  documents.
 
 ## First formalization (2026-12-13)
 
@@ -39,6 +41,10 @@ How it was made:
 - A sub-agent wrote the report, this file, the README and the Palomar metadata: it checked each
   finding against the TeX source, reran the audit, the route check and Comparator, and searched the
   literature.
+- After the report was complete, an independent sub-agent (`claude-opus-5-5`) reviewed it, with the
+  README and the Palomar metadata, against the TeX source and the literature. Another sub-agent
+  applied its fixes to these documents and to the routes of the paper's arguments, without changing
+  any Lean statement, and reran the document checks and the route check.
 
 Figures, from 2026-12-13 21:09 PST (UTC−8), the maintainer's request, to the commit that completes
 [`REPORT.md`](REPORT.md), at 23:01:
@@ -55,4 +61,4 @@ period, and its figures cannot be separated between the two: they cover both. Th
 DEPP work over that period are left out. The figures are those of the session transcripts, taken
 with `session_stats.py` of the skill, for the main session and for this repository's sub-agents
 separately. They leave out the time of the builds of the dependencies made by other repositories,
-whose compiled files were reused.
+whose compiled files were reused, and the review of the report and its fixes, which came after.

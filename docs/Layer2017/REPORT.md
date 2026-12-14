@@ -6,36 +6,39 @@ Paper: M. Layer, J. A. Rhodes, *Phylogenetic trees and Euclidean embeddings*, J.
 2016). The published version and the arXiv TeX source have the same text, with different numbering:
 the published Definition 1, Lemma 1, Theorem 1, Proposition 1, Theorem 2, Theorem 3 and Corollary 1
 are the arXiv's 2.1, 2.2, 2.3, 2.4, 3.1, 3.2 and 3.3. The audit was made against the TeX source and
-the published PDF. Numbers of results, equations and pages are the published version's; the labels
-in backticks are the TeX source's, which the Lean docstrings carry, and the claims outside numbered
-environments have labels of their own ([`docs/Layer2017/paper_routes.tsv`](paper_routes.tsv)).
+the published PDF. Numbers of results, equations and pages are the published version's. The labels
+in backticks, which the Lean docstrings carry, are the TeX source's for the lemma, the theorems, the
+proposition and the corollary; Definition 1, which has none there, and the other claims have labels
+of their own ([`docs/Layer2017/paper_routes.tsv`](paper_routes.tsv)).
 
 Status of the formalization:
 
 - Every mathematical claim of the paper is stated and proved: Definition 1 to Corollary 1, the
   claims of the text between them, the four-point condition, Section 4 on multidimensional scaling,
   Section 5 on NJ and BIONJ, the claims of the footnote on de Vienne et al. (2011), of the captions
-  of Figures 1 to 3, and of the conclusion on principal components.
+  of Figures 1 to 3, and of the conclusion on principal components. Section 9 lists the passages
+  that are not formalized.
 - The results that the paper cites in its proofs are proved: Gascuel (1994) and the variance
   computation of Gascuel (1997) in [`Layer2017/External/`](../../Layer2017/External), multidimensional scaling theory in the paper's
   library, the uniqueness of the tree of a metric from the library `Phylogenetics` (Section 2).
-- Nothing is assumed. `lake build` succeeds; the only `sorry`s are in the Challenge, by design;
+- `lake build` succeeds; the only `sorry`s are in the Challenge, by design;
   there is no `axiom`. [`scripts/Audit.lean`](../../scripts/Audit.lean) checks that every declaration of the library depends
   only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext), [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound).
 - The Challenge, [`palomar/Layer2017/Challenge.lean`](../../palomar/Layer2017/Challenge.lean), states the main results in Mathlib's vocabulary;
   Comparator accepts the Solution, under the Lean and nanoda kernels.
 - No statement of the paper had to change, except obvious misprints (E6). Half of the caption of
   Figure 3 is false and is formalized with a counterexample (E5).
-- The proofs follow the paper's. Two differ from it at one step: the sign rule of Theorem 1's proof,
-  which the paper states reversed (E1), and the positive semidefiniteness of `H` in Section 4,
-  whose cited direction of multidimensional scaling theory is proved in place (Section 7).
+- The proofs follow the paper's, except the sign rule of Theorem 1 (E1); the positive
+  semidefiniteness of `H` proves in place the direction of multidimensional scaling theory that the
+  paper cites (Section 7).
 
 ## 1. Summary
 
 | Kind | Findings |
 | --- | --- |
 | Errors | E1: the proof of Theorem 1 states the sign of the coordinates reversed; the theorem holds. E5: Figure 3's caption says that the segment from `p` to the centroid `c` is orthogonal to the polyhedron of the other taxa; it need not be. |
-| Gaps | E2: the proof of Theorem 2 changes the base node through Proposition 1 without saying so. E3: Corollary 1's converse, from orthogonality to generalized splits, is not argued; it holds. E4: Section 4's claim that small errors keep `Ĥ` positive semidefinite is not argued; it holds by Theorem 2. |
+| Gaps | E3: Corollary 1's converse, from orthogonality to generalized splits, is not argued; it holds. E4: Section 4's claim that small errors keep `Ĥ` positive semidefinite is not argued; it holds by Theorem 2. |
+| Implicit steps | E2: the proof of Theorem 2 takes the base node inside the set, relying on the convention, stated after Proposition 1, that the choice of the base node changes the image only by an isometry; it does not recall the convention at that step. |
 | Typos | E6: `v₁ = v₂`, `v₃ = v₄` for `v₃ = v₁`, `v₄ = v₂`; `ψ(X)` for `Ψ(X)`; `d(x₂, x₂)` for `d(x₂, x₃)`; `2(zᵢ − zⱼ)` for `2(zⱼ − zᵢ)`. |
 | Missing hypotheses | Section 5: at least three taxa for BIONJ's centroid; footnote 1: a root that is not a taxon for `Σ` positive definite; Section 4: distinct taxa at distinct nodes for the perturbation, which the paper's labelling of leaves gives. |
 | Redundant hypotheses | Theorem 3 does not need `L₁` and `L₂` disjoint. |
@@ -111,14 +114,19 @@ edge that contains `v` ([`coord_of_mem_pathDarts`](../../Layer2017/Embedding.lea
 
 ### E2. The base node in the proof of Theorem 2, pp. 103–104
 
-Theorem 2 is stated for `Ψ`, the embedding with any base node, which the paper suppresses after
-Proposition 1. The proof chooses the base node inside the set (TeX line 190): "Choose `w ∈ L` to be
-any leaf of the subtree of `T` spanned by `L`, `e` to be the edge in that subtree containing `w`, and
-`v ∈ L` with `v ≠ w`. Let the square root embedding be given by `Ψ_v`." It then applies the induction
-hypothesis to `L' = L ∖ {w}` with that base node. That the dimension of the affine span does not
-depend on the base node is Proposition 1, which changes the embedding by an isometry; the proof uses
-it without saying so. The formal proof makes the step explicit ([`theorem2_affineIndependent`](../../Layer2017/Features.lean#L148) uses
-[`exists_isometry_base`](../../Layer2017/Embedding.lean#L373)), and the route check records it. The step can also be avoided (Section 11).
+After Proposition 1 the paper sets a convention (TeX line 166): "Since the choice of the base node
+only changes the image of the square root embedding by a Euclidean isometry, we generally suppress
+the `v` in the notation, writing `Ψ = Ψ_v`." Theorem 2 is stated for `Ψ`, so for any base node. The
+proof chooses the base node inside the set (TeX line 190): "Choose `w ∈ L` to be any leaf of the
+subtree of `T` spanned by `L`, `e` to be the edge in that subtree containing `w`, and `v ∈ L` with
+`v ≠ w`. Let the square root embedding be given by `Ψ_v`." It then applies the induction hypothesis
+to `L' = L ∖ {w}` with that base node, and concludes for `Ψ`. Both steps rely on the convention: the
+dimension of the affine span does not depend on the base node, since changing it is an isometry
+(Proposition 1). The proof does not recall the convention at that step: an implicit use of the
+paper's own statement, not a gap. The formal proof makes the step explicit
+([`theorem2_affineIndependent`](../../Layer2017/Features.lean#L148) uses
+[`exists_isometry_base`](../../Layer2017/Embedding.lean#L373)), and the route check records it. The
+step can also be avoided (Section 11).
 
 ### E3. The converse of Corollary 1, p. 105
 
@@ -151,8 +159,9 @@ estimates. Both `H` and `Ĥ` send `𝟙` to `0`, since `F𝟙 = 0`. On the vecto
 is positive definite: it is the Gram matrix of the configuration centered at its centroid, which
 spans `n − 1` dimensions by Theorem 2 when the taxa are at distinct nodes. A small enough symmetric
 perturbation keeps it positive on those vectors ([`exists_posSemidef_of_near`](../../Layer2017/MDS.lean#L313), through
-[`AffineIndependent.exists_pos_mul_sq_norm_le`](../../Layer2017/Basic/Analysis/Normed/Module/FiniteDimension.lean#L50)). The columns of the factor then realize `D̂` exactly
-as squared distances ([`dist_columns_sq`](../../Layer2017/MDS.lean#L339)).
+[`AffineIndependent.exists_pos_mul_sq_norm_le`](../../Layer2017/Basic/Analysis/Normed/Module/FiniteDimension.lean#L50)).
+When `D̂` also has a zero diagonal, as an estimate of distances does, the columns of the factor
+realize `D̂` exactly as squared distances ([`dist_columns_sq`](../../Layer2017/MDS.lean#L339)).
 
 ### E5. The two segments of Figure 3, p. 109
 
@@ -208,8 +217,8 @@ part of the paper's setting, and the formalization states it.
 | --- | --- | --- |
 | Theorem 3 | `L₁` and `L₂` disjoint | [`Layer2017.theorem3`](../../Layer2017/Features.lean#L290) drops it; [`Layer2017Challenge.theorem3`](../../palomar/Layer2017/Challenge.lean#L172) keeps it, as the paper states it. The paper itself applies the theorem with `L₁ = {v₁, v₂}` and `L₂ = {w}` to show that no angle is obtuse, which needs `w ∉ {v₁, v₂}` under the printed hypothesis; [`angle_le_pi_div_two`](../../Layer2017/Features.lean#L374) holds for every `w`. |
 
-The cleanup also removed hypotheses that no proof used from statements of the library that are not
-claims of the paper as printed: the positivity of the edge lengths from [`dist_columns`](../../Layer2017/MDS.lean#L283) (the columns
+Statements of the library that are not claims of the paper omit hypotheses their proofs do not use:
+the positivity of the edge lengths from [`dist_columns`](../../Layer2017/MDS.lean#L283) (the columns
 of any factor of `H` realize the distances `√d`, whatever the lengths), the bound on the number of
 taxa from [`isSplitFamily_splitFamily`](../../Layer2017/Bridge.lean#L74), and a condition on the joined node from
 [`External.Gascuel1994.isShift_join`](../../Layer2017/External/Gascuel1994/Criterion.lean#L133).
@@ -251,8 +260,9 @@ taxa from [`isSplitFamily_splitFamily`](../../Layer2017/Bridge.lean#L74), and a 
 - **Section 4.** `X` is a real matrix with rows `Fin (n − 1)` and columns the taxa; its columns are
   points of `ℝ^(n-1)`. The perturbation claim is read as: there is `ε > 0` such that every symmetric
   `D̂` within `ε` of `D` in each entry has `Ĥ` positive semidefinite and `Ĥ = X̂ᵀX̂`. "A point
-  configuration approximating the true one" is read as: the columns of `X̂` realize `D̂` exactly as
-  squared distances, and `D̂` is within `ε` of the tree distances ([`dist_columns_sq`](../../Layer2017/MDS.lean#L339)).
+  configuration approximating the true one" is read as: for `D̂` with zero diagonal, the columns of
+  `X̂` realize `D̂` exactly as squared distances, and `D̂` is within `ε` of the tree distances
+  ([`dist_columns_sq`](../../Layer2017/MDS.lean#L339)).
 - **Footnote 1.** `Σ` is the matrix of the lengths of the paths that the paths from the root `ρ` to
   two taxa share ([`rootCovariance`](../../Layer2017/Introduction.lean#L59)), which is the covariance of Brownian motion with unit rate run from
   the root along the tree; the diffusion itself is not formalized. It is the Gram matrix of `Ψ_ρ`
@@ -286,7 +296,14 @@ Corrections of obvious misprints (E6): [`Layer2017.four_point`](../../Layer2017/
 | Result | The paper's argument | The formalization's | Why it is necessary | E-item |
 | --- | --- | --- | --- | --- |
 | Theorem 1, Eq. (1) | The coordinates of the two vectors on an edge `e` of `P` are both `±√w(e)`, with the sign given by the position of `e` before or after `v'`, the node of `P` closest to `v` | The same argument, with the sign given by the side of `e` that contains `v` ([`coord_of_mem_pathDarts`](../../Layer2017/Embedding.lean#L179)) | The paper's rule is reversed (E1). For an edge of `P`, the side that contains `v` is the side that contains `v'`, so this is the corrected rule, stated without `v'` | E1 |
-| Section 4, `H` positive semidefinite (`sec4:psd`) | By multidimensional scaling theory, from the existence of the configuration (Theorem 1) | The configuration of Theorem 1, centered at its centroid, has Gram matrix `H` ([`doublyCentered_eq_gram`](../../Layer2017/MDS.lean#L143)), so `H` is positive semidefinite | Not a change of argument: this is how multidimensional scaling theory proves the direction that the claim uses, carried out in place rather than through the full criterion ([`exists_configuration_iff_posSemidef`](../../Layer2017/Introduction.lean#L44)), which is proved too | – |
+
+Section 4's claim that `H` is positive semidefinite (`sec4:psd`) follows the paper's argument, and
+proves in place the result it cites. The paper deduces the claim from the existence of the
+configuration (Theorem 1) by multidimensional scaling theory; the proof shows that the configuration
+of Theorem 1, centered at its centroid, has Gram matrix `H`
+([`doublyCentered_eq_gram`](../../Layer2017/MDS.lean#L143)), which is how that theory proves the
+direction the claim uses. The full criterion is
+[`exists_configuration_iff_posSemidef`](../../Layer2017/Introduction.lean#L44) (`fn:mds`).
 
 ## 8. What each result depends on
 
@@ -296,42 +313,43 @@ Generated from [`scripts/Audit.lean`](../../scripts/Audit.lean), which also chec
 
 | Result | Lean | Results from prior work used |
 | --- | --- | --- |
-| Introduction: the configuration of the taxa | [`exists_configuration_sqrt`](../../Layer2017/Introduction.lean#L166) | – |
-| Footnote 1: the criterion of multidimensional scaling | [`exists_configuration_iff_posSemidef`](../../Layer2017/Introduction.lean#L44) | – |
-| Footnote 1: `Σ` positive definite | [`rootCovariance_posDef`](../../Layer2017/Introduction.lean#L81) | – |
-| Footnote 1: `H` not positive definite | [`not_posDef_doublyCentered`](../../Layer2017/Introduction.lean#L105) | – |
-| Footnote 1: `Σ` depends on the root | [`rootCovariance_ne`](../../Layer2017/Introduction.lean#L116) | – |
-| Footnote 1: `H = FΣF` | [`doublyCentered_eq`](../../Layer2017/Introduction.lean#L139) | – |
-| Figure 1 | [`fig1`](../../Layer2017/Embedding.lean#L78) | – |
-| Lemma 1 | [`lemma1`](../../Layer2017/Embedding.lean#L153), [`lemma1_ne_zero`](../../Layer2017/Embedding.lean#L166) | – |
-| Theorem 1 | [`Layer2017.theorem1`](../../Layer2017/Embedding.lean#L230), [`theorem1_orientation`](../../Layer2017/Embedding.lean#L293), [`Layer2017.theorem1_subpath`](../../Layer2017/Embedding.lean#L299), [`Layer2017.theorem1_norm`](../../Layer2017/Embedding.lean#L304) | – |
-| Section 2: Eq. (1) does not depend on the base node | [`inner_sqrtEmbedding_base`](../../Layer2017/Embedding.lean#L316) | – |
-| Proposition 1 | [`Layer2017.proposition1`](../../Layer2017/Embedding.lean#L354), [`proposition1_fin`](../../Layer2017/Embedding.lean#L361) | – |
-| Section 2: base node, order of the edges, signs | [`exists_isometry_base`](../../Layer2017/Embedding.lean#L373), [`sqrtEmbeddingFin_reorder`](../../Layer2017/Embedding.lean#L384), [`exists_isometry_signed`](../../Layer2017/Embedding.lean#L409) | – |
-| Section 2: the configuration in `ℝ^(n-1)` | [`exists_configuration`](../../Layer2017/Embedding.lean#L437) | – |
-| Theorem 2 | [`Layer2017.theorem2`](../../Layer2017/Features.lean#L206), [`theorem2_affineIndependent`](../../Layer2017/Features.lean#L148) | – |
-| Section 3: the unique isometry | [`existsUnique_isometry`](../../Layer2017/Features.lean#L216) | – |
-| Figure 2 | [`card_le_of_configuration`](../../Layer2017/Features.lean#L240), [`angle_lt_pi_div_two_of_sep`](../../Layer2017/Features.lean#L278) | – |
-| Theorem 3 | [`Layer2017.theorem3`](../../Layer2017/Features.lean#L290) | – |
-| Section 3: no obtuse angle | [`angle_le_pi_div_two`](../../Layer2017/Features.lean#L374) | – |
-| Section 3: generalized splits | [`spanEdges_disjoint_of_isGeneralizedSplit`](../../Layer2017/Features.lean#L387) | – |
-| Section 3: the distances determine the tree | [`splitFamily_eq_of_treeDist_eq`](../../Layer2017/Bridge.lean#L167) | – (the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386)) |
-| Corollary 1 | [`Layer2017.corollary1`](../../Layer2017/Features.lean#L396) | – |
-| Section 3: the four-point condition | [`Layer2017.four_point`](../../Layer2017/Features.lean#L476), [`four_point_eq_iff`](../../Layer2017/Features.lean#L420), [`four_point_le_iff`](../../Layer2017/Features.lean#L445) | – |
-| Section 4 | [`doublyCentered_posSemidef`](../../Layer2017/MDS.lean#L250), [`exists_factorization`](../../Layer2017/MDS.lean#L262), [`exists_orthogonal_of_gram_eq`](../../Layer2017/MDS.lean#L276), [`dist_columns`](../../Layer2017/MDS.lean#L283), [`sum_columns`](../../Layer2017/MDS.lean#L292), [`exists_posSemidef_of_near`](../../Layer2017/MDS.lean#L313), [`dist_columns_sq`](../../Layer2017/MDS.lean#L339) | – |
-| Section 5: Eq. (2) in the configuration, dropping the constant, the point of the segment | [`njUpdate_eq`](../../Layer2017/NJ.lean#L64), [`isShift_njUpdateTilde`](../../Layer2017/NJ.lean#L84), [`dist_segmentPoint`](../../Layer2017/NJ.lean#L106) | – |
-| Section 5: any `λ` | [`njUpdateTilde_sub_eq`](../../Layer2017/NJ.lean#L259), [`isShift_join_lambda`](../../Layer2017/NJ.lean#L205) | – |
-| Section 5: BIONJ and the centroid | [`bionjObjective_eq`](../../Layer2017/NJ.lean#L272), [`isMinOn_bionjObjective_iff`](../../Layer2017/NJ.lean#L326) | – |
+| Introduction: the configuration of the taxa | [`exists_configuration_sqrt`](../../Layer2017/Introduction.lean#L166) | none |
+| Footnote 1: the criterion of multidimensional scaling | [`exists_configuration_iff_posSemidef`](../../Layer2017/Introduction.lean#L44) | none |
+| Footnote 1: `Σ` positive definite | [`rootCovariance_posDef`](../../Layer2017/Introduction.lean#L81) | none |
+| Footnote 1: `H` not positive definite | [`not_posDef_doublyCentered`](../../Layer2017/Introduction.lean#L105) | none |
+| Footnote 1: `Σ` depends on the root | [`rootCovariance_ne`](../../Layer2017/Introduction.lean#L116) | none |
+| Footnote 1: `H = FΣF` | [`doublyCentered_eq`](../../Layer2017/Introduction.lean#L139) | none |
+| Figure 1 | [`fig1`](../../Layer2017/Embedding.lean#L78) | none |
+| Lemma 1 | [`lemma1`](../../Layer2017/Embedding.lean#L153), [`lemma1_ne_zero`](../../Layer2017/Embedding.lean#L166) | none |
+| Theorem 1 | [`Layer2017.theorem1`](../../Layer2017/Embedding.lean#L230), [`theorem1_orientation`](../../Layer2017/Embedding.lean#L293), [`Layer2017.theorem1_subpath`](../../Layer2017/Embedding.lean#L299), [`Layer2017.theorem1_norm`](../../Layer2017/Embedding.lean#L304) | none |
+| Section 2: Eq. (1) does not depend on the base node | [`inner_sqrtEmbedding_base`](../../Layer2017/Embedding.lean#L316) | none |
+| Proposition 1 | [`Layer2017.proposition1`](../../Layer2017/Embedding.lean#L354), [`proposition1_fin`](../../Layer2017/Embedding.lean#L361) | none |
+| Section 2: base node, order of the edges, signs | [`exists_isometry_base`](../../Layer2017/Embedding.lean#L373), [`sqrtEmbeddingFin_reorder`](../../Layer2017/Embedding.lean#L384), [`exists_isometry_signed`](../../Layer2017/Embedding.lean#L409) | none |
+| Section 2: the configuration in `ℝ^(n-1)` | [`exists_configuration`](../../Layer2017/Embedding.lean#L437) | none |
+| Theorem 2 | [`Layer2017.theorem2`](../../Layer2017/Features.lean#L206), [`theorem2_affineIndependent`](../../Layer2017/Features.lean#L148) | none |
+| Section 3: the unique isometry | [`existsUnique_isometry`](../../Layer2017/Features.lean#L216) | none |
+| Figure 2 | [`card_le_of_configuration`](../../Layer2017/Features.lean#L240), [`angle_lt_pi_div_two_of_sep`](../../Layer2017/Features.lean#L278) | none |
+| Theorem 3 | [`Layer2017.theorem3`](../../Layer2017/Features.lean#L290) | none |
+| Section 3: no obtuse angle | [`angle_le_pi_div_two`](../../Layer2017/Features.lean#L374) | none |
+| Section 3: generalized splits | [`spanEdges_disjoint_of_isGeneralizedSplit`](../../Layer2017/Features.lean#L387) | none |
+| Section 3: the distances determine the tree | [`splitFamily_eq_of_treeDist_eq`](../../Layer2017/Bridge.lean#L167) | none (the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386)) |
+| Corollary 1 | [`Layer2017.corollary1`](../../Layer2017/Features.lean#L396) | none |
+| Section 3: the four-point condition | [`Layer2017.four_point`](../../Layer2017/Features.lean#L476), [`four_point_eq_iff`](../../Layer2017/Features.lean#L420), [`four_point_le_iff`](../../Layer2017/Features.lean#L445) | none |
+| Section 4 | [`doublyCentered_posSemidef`](../../Layer2017/MDS.lean#L250), [`exists_factorization`](../../Layer2017/MDS.lean#L262), [`exists_orthogonal_of_gram_eq`](../../Layer2017/MDS.lean#L276), [`dist_columns`](../../Layer2017/MDS.lean#L283), [`sum_columns`](../../Layer2017/MDS.lean#L292), [`exists_posSemidef_of_near`](../../Layer2017/MDS.lean#L313), [`dist_columns_sq`](../../Layer2017/MDS.lean#L339) | none |
+| Section 5: Eq. (2) in the configuration, dropping the constant, the point of the segment | [`njUpdate_eq`](../../Layer2017/NJ.lean#L64), [`isShift_njUpdateTilde`](../../Layer2017/NJ.lean#L84), [`dist_segmentPoint`](../../Layer2017/NJ.lean#L106) | none |
+| Section 5: any `λ` | [`njUpdateTilde_sub_eq`](../../Layer2017/NJ.lean#L259), [`isShift_join_lambda`](../../Layer2017/NJ.lean#L205) | none |
+| Section 5: BIONJ and the centroid | [`bionjObjective_eq`](../../Layer2017/NJ.lean#L272), [`isMinOn_bionjObjective_iff`](../../Layer2017/NJ.lean#L326) | none |
 | Section 5: the variances | [`bionj_variance`](../../Layer2017/NJ.lean#L342) | [`External.Gascuel1997.variance_center_model`](../../Layer2017/External/Gascuel1997/Variance.lean#L45) |
-| Section 5: BIONJ and the third algorithm; Layer (2014) | [`isMinOn_gObjective`](../../Layer2017/NJ.lean#L412), [`norm_sum_smul_eq`](../../Layer2017/NJ.lean#L510) | – |
-| Figure 3 | [`fig3_orthogonal`](../../Layer2017/NJ.lean#L179), [`fig3_not_orthogonal`](../../Layer2017/NJ.lean#L548) | – |
-| Conclusion: the rank of `H` | [`rank_doublyCentered`](../../Layer2017/Introduction.lean#L156) | – |
+| Section 5: BIONJ and the third algorithm; Layer (2014) | [`isMinOn_gObjective`](../../Layer2017/NJ.lean#L412), [`norm_sum_smul_eq`](../../Layer2017/NJ.lean#L510) | none |
+| Figure 3 | [`fig3_orthogonal`](../../Layer2017/NJ.lean#L179), [`fig3_not_orthogonal`](../../Layer2017/NJ.lean#L548) | none |
+| Conclusion: the rank of `H` | [`rank_doublyCentered`](../../Layer2017/Introduction.lean#L156) | none |
 
 The route check ([`scripts/route_check.py`](../../scripts/route_check.py)) compares the results that each formal proof uses with
 those that the paper's argument uses. It passes, with the differences recorded in
 [`docs/Layer2017/route_differences.tsv`](route_differences.tsv), each with its reason:
 
-- Theorem 2 uses Proposition 1, which its proof leaves implicit (E2).
+- Theorem 2 uses Proposition 1, through the convention stated after it, which its proof does not
+  recall (E2).
 - The remark after Theorem 2, Figure 2 and the conclusion use Theorem 1 for the distances of the
   configurations they compare.
 - Section 4's positive semidefiniteness does not go through the criterion of multidimensional
@@ -393,36 +411,41 @@ collection.
   `R_uv = (e_u − e_v)ᵀ L⁺ (e_u − e_v)` for the Laplacian `L` with conductances `1/w(e)`. So
   `−½ F D F` on all the nodes of the tree is `L⁺`, and Section 2's configuration of the nodes is, up
   to an isometry, Fiedler's simplex of the weighted tree, whose squared edge lengths are the
-  effective resistances (Fiedler, [*Matrices and Graphs in Geometry*, 2011](https://doi.org/10.1017/CBO9780511973611);
-  Devriendt, [Linear Algebra Appl. 639, 2022](https://doi.org/10.1016/j.laa.2022.01.002)). That it is
-  a simplex, its vertices affinely independent, is Theorem 2 for all the nodes. On the taxa,
+  effective resistances (Fiedler,
+  [*Matrices and Graphs in Geometry*, 2011](https://doi.org/10.1017/CBO9780511973611); Devriendt,
+  [Linear Algebra Appl. 639, 2022](https://doi.org/10.1016/j.laa.2022.01.002)). That it is a
+  simplex, its vertices affinely independent, is Theorem 2 for all the nodes. On the taxa,
   `−½ F D F` is the pseudo-inverse of the Schur complement of `L` onto the leaves, since the Schur
   complement keeps the effective resistances between the remaining nodes (Dörfler and Bullo,
   [IEEE Trans. Circuits Syst. I 60, 2013](https://doi.org/10.1109/TCSI.2012.2215780)); this identity
   was also checked numerically for this audit. Stone and Griffing
-  ([Linear Algebra Appl. 431, 2009](https://doi.org/10.1016/j.laa.2009.06.024)) showed that the
-  Fiedler vector of that Schur complement splits the leaves along an edge of the tree (in the form
-  restated by Aizenbud et al., [arXiv 2102.13276](https://arxiv.org/abs/2102.13276), Theorem 4.3;
-  checked numerically here on random trees), so the first
-  principal coordinate of the configuration of the taxa separates them by a split of the tree; this
-  bears on the conclusion's remark that the embedding shows how the tree is reflected in individual
-  principal components. Griffing, Lynch and Stone
+  ([Linear Algebra Appl. 431, 2009](https://doi.org/10.1016/j.laa.2009.06.024)) showed that a
+  Fiedler vector of that Schur complement can be chosen that splits the leaves along an edge of the
+  tree (in the form restated by Aizenbud et al.,
+  [arXiv 2102.13276](https://arxiv.org/abs/2102.13276), Theorem 4.3; checked numerically here on
+  random trees), so a first principal coordinate of the configuration of the taxa can be chosen that
+  separates them by a split of the tree, and when the largest eigenvalue of `H` is simple, the first
+  principal coordinate does. The eigenvalue need not be simple: on the star with four leaves and
+  unit lengths, `H = F`, and its eigenvector `(1, 1, −1, −1)` separates the taxa by `01 | 23`, which
+  is not a split of the star. This bears on the conclusion's remark that the embedding shows how the
+  tree is reflected in individual principal components. Griffing, Lynch and Stone
   ([Linear Algebra Appl. 438, 2013](https://doi.org/10.1016/j.laa.2012.10.005)) relate the other
   eigenvectors to the tree. The paper cites none of this work.
 - **De Vienne, Aguileta and Ollier** ([Syst. Biol. 60, 2011](https://doi.org/10.1093/sysbio/syr066))
-  observed that the square roots of tree distances are Euclidean, through the covariance of a
-  diffusion on the tree, and used the configuration for principal coordinates analysis; their
-  Phylo-MCOA ([Mol. Biol. Evol. 29, 2012](https://doi.org/10.1093/molbev/msr317)) applies it to
-  detect outlier genes and species. Footnote 1 locates the gap in their argument.
+  observed that the square roots of tree distances are Euclidean (through the covariance of a
+  diffusion on the tree, according to Layer and Rhodes), and used the configuration for principal
+  coordinates analysis; their Phylo-MCOA
+  ([Mol. Biol. Evol. 29, 2012](https://doi.org/10.1093/molbev/msr317)) applies it to detect outlier
+  genes and species. Footnote 1 locates the gap in their argument.
 - **Distance methods.** Buneman (1971) proved that a tree metric determines its tree; neighbor joining
   (Saitou and Nei 1987; Studier and Keppler 1988) joins a cherry of the tree of a tree metric; Gascuel
   ([Mol. Biol. Evol. 11, 1994](https://doi.org/10.1093/oxfordjournals.molbev.a040176)) showed that
   shifts of the new dissimilarities do not change NJ's choices; BIONJ
   ([Mol. Biol. Evol. 14, 1997](https://doi.org/10.1093/oxfordjournals.molbev.a025808)) chooses `λ` to
   minimize a variance (Section 2).
-- **Layer's master's thesis** ([University of Alaska Fairbanks, 2014](http://hdl.handle.net/11122/4573)),
-  directed by Rhodes, is the first version of the paper, with the modification of NJ that Section 5
-  discusses.
+- **Layer's master's thesis**
+  ([University of Alaska Fairbanks, 2014](https://scholarworks.alaska.edu/uaf_grad_math_stats/2)) is
+  the first version of the paper, with the modification of NJ that Section 5 discusses.
 
 ### Concurrent work
 
@@ -434,11 +457,11 @@ and BIONJ in that configuration, appeared within a year of the paper's arXiv ver
 - **Phylogenetic placement.** DEPP (Jiang, Balaban, Zhu, Mirarab,
   [Syst. Biol. 72, 2023](https://doi.org/10.1093/sysbio/syac031); bioRxiv, January 2021) trains a
   neural network to embed sequences so that their Euclidean distances match the square roots of the
-  distances of a reference tree, citing de Vienne et al. and this paper for the existence of the
-  configuration and its `n − 1` dimensions. H-DEPP (Jiang, Tabaghi, Mirarab,
+  distances of a reference tree, citing de Vienne et al. (2012), Phylo-MCOA, and this paper for the
+  existence of the configuration and its `n − 1` dimensions. H-DEPP (Jiang, Tabaghi, Mirarab,
   [Biology 11, 2022](https://doi.org/10.3390/biology11091256), with a conference version in
-  [RECOMB 2022](https://doi.org/10.1007/978-3-031-06220-9_5)) replaces it by hyperbolic embeddings,
-  and Rachtman, Jiang and Mirarab
+  [RECOMB-CG 2022](https://doi.org/10.1007/978-3-031-06220-9_5), Comparative Genomics, LNCS 13234)
+  replaces it by hyperbolic embeddings, and Rachtman, Jiang and Mirarab
   ([Mol. Ecol. Resour., 2025](https://doi.org/10.1111/1755-0998.70055)) apply the approach to
   alignment-free distances.
 - **Hyperbolic embeddings for Bayesian phylogenetics.** Macaulay, Darling and Fourment
@@ -496,11 +519,11 @@ Equivalence Theorem and neighbor joining, which this formalization uses or cites
   on the side of `w`, `0` otherwise) and the other value at `w`, so `Ψ_v(w)` is off the affine span
   of `Ψ_v(L')`. The induction then needs neither the choice `v ∈ L` nor Proposition 1. Checked on
   paper only.
-- **Theorem 2 for taxa, without induction.** When `L` is a set of taxa, each taxon `x` has a pendant
-  edge whose coordinate in `Ψ_{x₀}`, for a taxon `x₀ ∈ L`, is nonzero at `x` only, so the vectors
-  `Ψ(x) − Ψ(x₀)` are linearly independent. The repository of DEPP proves Theorem 2 for taxa this way
-  (its `External.LayerRhodes2017.theorem2_affineIndependent`). For internal nodes the induction, or an
-  ordering of `L` by leaves, is still needed.
+- **Theorem 2 for taxa, without induction.** When `L` is a set of taxa and `x₀ ∈ L`, each taxon
+  `x ≠ x₀` of `L` has a pendant edge whose coordinate in `Ψ_{x₀}` is nonzero at `x` only, so the
+  vectors `Ψ(x) − Ψ(x₀)` are linearly independent. The repository of DEPP proves Theorem 2 for taxa
+  this way (its `External.LayerRhodes2017.theorem2_affineIndependent`). For internal nodes the
+  induction, or an ordering of `L` by leaves, is still needed.
 - **The common subpath of Theorem 1.** The paper calls `P_{v₁,v₂} ∩ P_{v₃,v₄}` "the subpath common
   to" the two paths without proof. Its ends are the medians of `v₁, v₂, v₃` and of `v₁, v₂, v₄`:
   `P = P_{m(v₁,v₂,v₃), m(v₁,v₂,v₄)}` ([`exists_pathEdges_inter`](../../Layer2017/Tree/Path.lean#L303)). Checked in Lean.

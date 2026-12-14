@@ -16,14 +16,18 @@ scaling, and read the difference between NJ and BIONJ in the configuration: BION
 node at the point of the segment between the joined taxa that is closest to the centroid of the
 other taxa.
 
-Every mathematical claim of the paper is stated and proved, with nothing assumed: the numbered
-results, the claims of the text, of the footnote on de Vienne et al. and of the figures' captions,
-and the results that the paper cites in its proofs. Gascuel (1994) is proved from the statement that
-Layer and Rhodes quote; the note itself was not read. The conclusion's remarks on independent
-contrasts and ancestral states, whose details the paper omits, have no precise statement and are not
-formalized, nor are the simulations. The published version is formalized, with its
-numbering (Definition 1, Lemma 1, Theorem 1, Proposition 1, Theorems 2 and 3, Corollary 1); the Lean
-docstrings carry the labels of the arXiv TeX source.
+Every mathematical claim of the paper is stated and proved: the numbered results, the claims of the
+text, of the footnote on de Vienne et al. and of the figures' captions, and the results that the
+paper cites in its proofs. Gascuel (1994) is proved from the statement that Layer and Rhodes quote;
+the note itself was not read. The simulations are not formalized, nor are the passages that have no
+precise statement: the conclusion's remarks on independent contrasts and ancestral states, whose
+details the paper omits; the remark of Section 4 that the properties of Section 3 will hold only
+approximately for the configuration of estimated distances; the fourth algorithm of Section 5,
+described in words only; and the sentence of Figure 2's caption on how its drawing was made. The
+published version is formalized, with its numbering (Definition 1, Lemma 1, Theorem 1,
+Proposition 1, Theorems 2 and 3, Corollary 1); the Lean docstrings carry the labels of the arXiv
+TeX source for the lemma, the theorems, the proposition and the corollary, and labels of the
+repository's own for the other claims.
 
 ## Status
 
@@ -40,7 +44,9 @@ docstrings carry the labels of the arXiv TeX source.
 
 ## Main results
 
-The labels are those of the TeX source, listed with the routes of the paper's arguments in
+The lemma, the theorems, the proposition and the corollary carry the labels of the TeX source;
+Definition 1, which has none there, and the other claims carry labels of the repository's own. All
+are listed with the routes of the paper's arguments in
 [`docs/Layer2017/paper_routes.tsv`](docs/Layer2017/paper_routes.tsv). ★ marks the results stated in the Challenge.
 
 | Paper | Lean | Statement |
@@ -73,12 +79,13 @@ The report, [`docs/Layer2017/REPORT.md`](docs/Layer2017/REPORT.md), lists every 
 | E1 | The proof of Theorem 1 gives the sign of a coordinate as "positive if e falls before v′ in P, and negative if after"; it is the reverse. The two vectors still agree in sign, and Theorem 1 holds. |
 | E3 | Corollary 1 is an equivalence, but only the direction from generalized splits to orthogonality is argued. The converse holds: a bipartition compatible with every split of the tree is a split of a binary refinement. |
 | E4 | Section 4's claim that `Ĥ` stays positive semidefinite for small errors is not argued. It holds because `H` is positive definite on the vectors orthogonal to `𝟙`, by Theorem 2. |
-| E2 | The proof of Theorem 2 moves the base node into the set, which uses Proposition 1 without saying so. |
-| E6 | Typos: `v₁ = v₂` and `v₃ = v₄` for `v₃ = v₁` and `v₄ = v₂`; `d(x₂, x₂)` for `d(x₂, x₃)`; `2(zᵢ − zⱼ)` for `2(zⱼ − zᵢ)`. |
+| E2 | The proof of Theorem 2 takes the base node inside the set. It relies on the convention, stated after Proposition 1, that the choice of the base node changes the image only by an isometry, and does not recall it at that step. |
+| E6 | Typos: `v₁ = v₂` and `v₃ = v₄` for `v₃ = v₁` and `v₄ = v₂`; `ψ(X)` for `Ψ(X)`; `d(x₂, x₂)` for `d(x₂, x₃)`; `2(zᵢ − zⱼ)` for `2(zⱼ − zᵢ)`. |
 
 The full list, with the evidence, is in [Section 3 of the report](docs/Layer2017/REPORT.md#3-errors-and-gaps-in-the-paper).
-The proofs follow the paper's, except where its step is wrong (E1) or is a citation that the proof
-carries out in place ([Section 7](docs/Layer2017/REPORT.md#7-departures-from-the-papers-proofs)).
+The proofs follow the paper's, except the sign rule of Theorem 1 (E1); the positive
+semidefiniteness of `H` proves in place the direction of multidimensional scaling theory that the
+paper cites ([Section 7](docs/Layer2017/REPORT.md#7-departures-from-the-papers-proofs)).
 
 ## Trust
 
@@ -88,8 +95,8 @@ carries out in place ([Section 7](docs/Layer2017/REPORT.md#7-departures-from-the
   [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound), and writes the routes of the proofs; [`scripts/route_check.py`](scripts/route_check.py)
   compares them with the results that the paper's arguments use.
 - Comparator accepts the Solution under the Lean and nanoda kernels.
-- The statements were checked against the paper by an AI agent other than their writer. No person
-  has reviewed the proofs.
+- The statements were checked against the paper by an AI agent other than their writer, and the
+  report was reviewed by another. No person has reviewed the proofs.
 
 ## Dependencies
 
@@ -139,9 +146,10 @@ Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain),
   that the paper does not cite bears on it: Theorem 2 was known in the language of negative type
   (Hjorth, Lisoněk, Markvorsen and Thomassen 1998); the configuration of all the nodes is, up to an
   isometry, Fiedler's simplex of the tree with the edge lengths as resistances; and by Stone and
-  Griffing (2009) its first principal coordinate on the taxa separates them along a split of the
-  tree. DEPP (Jiang et al. 2023) and its successors use the configuration; the repository of DEPP
-  in this collection formalizes the part of Section 2 and Theorem 2 that concerns the taxa
+  Griffing (2009) a first principal coordinate of the configuration of the taxa can be chosen that
+  separates them along a split of the tree. DEPP (Jiang et al. 2023) uses the configuration; its
+  successors build on DEPP. The repository of DEPP in this collection formalizes the part of
+  Section 2 and Theorem 2 that concerns the taxa
   ([report, Section 10](docs/Layer2017/REPORT.md#10-the-paper-in-the-literature)).
 - The formalization was written by Claude (Anthropic) in Claude Code, at the request of The-Anh
   Vu-Le, with the [formalize-math-paper](https://github.com/vltanh/formalize-math-paper) skill; how

@@ -25,7 +25,11 @@ project:
     The audit finds that the proof of Theorem 1 states its sign rule reversed, that the converse of
     Corollary 1 and the stability claim of the multidimensional scaling are not argued (both hold),
     and that half of the caption of Figure 3 is false, with a counterexample on a quartet tree. Not
-    formalized: the simulations, and two remarks of the conclusion whose details the paper omits.
+    formalized: the simulations, and the passages with no precise statement (the remarks of the
+    conclusion on independent contrasts and ancestral states, whose details the paper omits; the
+    remark that the properties of Section 3 hold only approximately for the configuration of
+    estimated distances; the fourth algorithm of Section 5, described in words only; the sentence of
+    the caption of Figure 2 on how the drawing was made).
   authors:
     - "The-Anh Vu-Le"
   license: "Apache-2.0"
@@ -88,9 +92,13 @@ status:
     (1994), from the statement the paper quotes; the variance computation of Gascuel (1997);
     multidimensional scaling theory; the uniqueness of the tree of a metric, from the library
     Phylogenetics. Half of the caption of Figure 3 is false and is formalized with a
-    counterexample. Not formalized: the simulations of Section 5, two remarks of the conclusion
-    (independent contrasts, ancestral states) whose details the paper omits, and the citations that
-    give context (neighbor joining, WEIGHBOR, the methods of species tree inference, PCA).
+    counterexample. Not formalized: the simulations of Section 5; the passages with no precise
+    statement, namely the remarks of the conclusion on independent contrasts and ancestral states,
+    whose details the paper omits, the remark of Section 4 that the properties of Section 3 will hold
+    only approximately for the configuration of estimated distances, the fourth algorithm of
+    Section 5, described in words only, and the sentence of the caption of Figure 2 on how the
+    drawing was made; and the citations that give context (neighbor joining, WEIGHBOR, the methods of species
+    tree inference, PCA).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -100,14 +108,14 @@ automation:
     - method: "agent"
       models: ["claude-opus-5-5"]
       framework: "Claude Code 2.1.346 (VS Code extension, Claude Agent SDK)"
-      tool_setup: "The formalize-math-paper skill, version 4.8.1 (https://github.com/vltanh/formalize-math-paper), with the conventions of the collection of lean4-phylogenetics; a main agent (claude-opus-5-5) that wrote the statements, the Challenge, the proofs of Sections 2 and 3, the Solution and the audit, compiling against a local Lean toolchain (Lean and Mathlib v4.37.0-rc1), and 5 sub-agents (claude-opus-5-5, at most 3 at once): one that checked the statements against the paper, three that wrote proofs in parallel (generalized splits and bridges; Section 4 and the footnote; Section 5, Gascuel and the figures), and one that wrote the report and the documents."
+      tool_setup: "The formalize-math-paper skill, version 4.8.1 (https://github.com/vltanh/formalize-math-paper), with the conventions of the collection of lean4-phylogenetics; a main agent (claude-opus-5-5) that wrote the statements, the Challenge, the proofs of Sections 2 and 3, the Solution and the audit, compiling against a local Lean toolchain (Lean and Mathlib v4.37.0-rc1), and sub-agents (claude-opus-5-5, at most 3 at once): one that checked the statements against the paper, three that wrote proofs in parallel (generalized splits and bridges; Section 4 and the footnote; Section 5, Gascuel and the figures), and one that wrote the report and the documents; after the report, an independent sub-agent reviewed it, and another applied its fixes to the documents."
       cost:
         wall_time: "1.9 hours elapsed (2026-12-13 21:09 to 23:01 UTC-8) to the report; 1.8 hours of sub-agent working time; tokens of the sub-agents: 0.71 M output, 1.48 M input, 89 M cache reads; the main session (0.46 M output, 0.70 M input, 105 M cache reads) worked on this formalization and on that of DEPP in turns, and its figures cover both"
         spend_usd: "not tracked"
         hardware: "local machine for Lean; models via API"
       prompting_notes: "The maintainer asked, in the session formalizing DEPP, to formalize the whole paper as an entry of its own with the formalize-math-paper skill."
   spend_usd: "not tracked"
-  notes: "The formalization, the audit of the paper and the packaging were made by AI agents following the formalize-math-paper skill, under the direction of The-Anh Vu-Le. An agent other than the writer checked the statements against the paper before the proofs were written. Details: docs/Layer2017/CREDITS.md."
+  notes: "The formalization, the audit of the paper and the packaging were made by AI agents following the formalize-math-paper skill, under the direction of The-Anh Vu-Le. An agent other than the writer checked the statements against the paper before the proofs were written, and another reviewed the report. Details: docs/Layer2017/CREDITS.md."
 
 fidelity:
   divergences: >-
@@ -124,18 +132,20 @@ fidelity:
     binary phylogenetic tree whose splits contain those of T; Sigma is the length of the shared part
     of the paths from the root to two taxa, the covariance of Brownian motion along the tree; "leads
     to the same tree topology" is a shift of the dissimilarities in the sense of Gascuel (1994); the
-    approximating configuration of Section 4 realizes the estimated distances exactly. Theorem 3 is
-    stated with the paper's disjointness hypothesis, which the library's version drops. Proofs: they
+    approximating configuration of Section 4 realizes the estimated distances exactly when they have
+    a zero diagonal. Theorem 3 is stated with the paper's disjointness hypothesis, which the
+    library's version drops. Proofs: they
     follow the paper's, except the sign rule of Theorem 1, which the paper states reversed and the
-    proof gives by the side of the edge containing the base node, and the positive semidefiniteness
-    of H in Section 4, proved as a Gram matrix, the direction of multidimensional scaling theory that
-    the paper cites, in place (docs/Layer2017/REPORT.md, Section 7).
+    proof gives by the side of the edge containing the base node; the positive semidefiniteness of H
+    in Section 4 proves in place, through a Gram matrix, the direction of multidimensional scaling
+    theory that the paper cites (docs/Layer2017/REPORT.md, Section 7).
 
 review:
   status: "agent-reviewed"
   reviewers:
-    - "claude-opus-5-5 (independent agent, first round): the statements and the Challenge against the paper, before the proofs"
-  notes: "No person has reviewed the proofs. The statements were checked by an agent other than their writer before the proofs were written, and its corrections applied."
+    - "claude-opus-5-5 (an independent sub-agent, of the same model as the writers): a review of the statements and the Challenge against the paper, before the proofs were written"
+    - "claude-opus-5-5 (an independent sub-agent, of the same model as the writers): a review of the report, with the README and the Palomar metadata, against the TeX source and the literature"
+  notes: "No person has reviewed the proofs. The statements were checked by an agent other than their writer before the proofs were written, and its corrections applied; the report was reviewed by another agent once it was complete, and its fixes applied."
 
 alignment:
   namespace: "Layer2017Challenge"
