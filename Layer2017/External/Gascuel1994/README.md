@@ -11,18 +11,18 @@ independent of `i`) to such a formula without affecting the later behavior of th
 for picking cherries". The criterion is that of neighbor joining,
 `Q(i, j) = (r − 2) δ_{ij} − ∑_k δ_{ik} − ∑_k δ_{jk}` over the `r` active nodes.
 
-- `External.Gascuel1994.njCriterion_addConst` (`gascuel1994:shift`): adding the constant `c` to the
+- [`External.Gascuel1994.njCriterion_addConst`](Criterion.lean#L105) (`gascuel1994:shift`): adding the constant `c` to the
   dissimilarities of one node changes every value of the criterion by `−2c`, so the criterion picks
   the same pairs (`isMin_njCriterion_iff`).
-- `External.Gascuel1994.isShift_join`: joining two nodes by the same formula keeps the shift, so the
+- [`External.Gascuel1994.isShift_join`](Criterion.lean#L133): joining two nodes by the same formula keeps the shift, so the
   later behavior of the criterion is the same.
 
 ## How the paper uses it
 
 Section 5: the formulas of NJ and BIONJ for `δ_{vi}` are presented up to a constant, and the last
 term of `δ_{vi} = ‖λz₁ + (1 − λ)z₂ − z_i‖² + λ(1 − λ)‖z₁ − z₂‖²` is dropped
-(`Layer2017.isShift_njUpdateTilde`); for a tree metric, any choice of `λ` leads to the same topology
-(`Layer2017.isShift_join_lambda`).
+([`Layer2017.isShift_njUpdateTilde`](../../NJ.lean#L84)); for a tree metric, any choice of `λ` leads to the same topology
+([`Layer2017.isShift_join_lambda`](../../NJ.lean#L205)).
 
 ## The proof
 
