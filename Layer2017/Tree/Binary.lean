@@ -12,6 +12,7 @@ contain a given compatible system of splits.
   holds a leaf, and in a phylogenetic tree a taxon.
 * `IsPhyloTree.exists_compl_edgeSide`: the complement of the side of an edge of a phylogenetic
   tree is its other side, which holds a taxon.
+* `IsPhyloTree.singleton_mem_splitSides`: a taxon is alone on its side of the edge at its leaf.
 * `pairwiseCompatible_splitSides`: the splits of a tree are pairwise compatible.
 * `exists_binaryPhyloTree`: a pairwise compatible system of splits of at least two taxa is
   contained in the splits of a binary phylogenetic tree. With the trivial splits, it extends to a
@@ -103,6 +104,31 @@ theorem IsPhyloTree.isSplitSystem (hT : IsPhyloTree T φ) : IsSplitSystem (split
   rw [hy]
   exact ⟨y, SimpleGraph.Reachable.refl _⟩
 
+/-- A taxon is alone on its side of the edge at its leaf. -/
+theorem IsPhyloTree.singleton_mem_splitSides (hT : IsPhyloTree T φ) (x : X) :
+    ({x} : Set X) ∈ splitSides T φ := by
+  have hdeg : T.degree (φ x) = 1 := (hT.2.2 _).1 ⟨x, rfl⟩
+  rw [← SimpleGraph.ncard_neighborSet, Set.ncard_eq_one] at hdeg
+  obtain ⟨p, hp⟩ := hdeg
+  have hadj : T.Adj (φ x) p := by
+    rw [← SimpleGraph.mem_neighborSet, hp]
+    exact Set.mem_singleton p
+  -- without its edge, the leaf `φ x` is isolated
+  have hiso : ∀ u, (T.deleteEdges {s(φ x, p)}).Reachable (φ x) u → u = φ x := by
+    rintro u ⟨q⟩
+    cases q with
+    | nil => rfl
+    | cons h _ =>
+      exfalso
+      rw [SimpleGraph.deleteEdges_adj] at h
+      have hn : _ ∈ T.neighborSet (φ x) := h.1
+      rw [hp, Set.mem_singleton_iff] at hn
+      exact h.2 (by rw [hn]; exact Set.mem_singleton _)
+  refine ⟨s(φ x, p), hadj, x, Set.ext fun y =>
+    ⟨fun hy => ?_, fun hy => Set.mem_singleton_iff.2 (hT.2.1 (hiso _ hy))⟩⟩
+  rw [Set.mem_singleton_iff.1 hy]
+  exact SimpleGraph.Reachable.refl _
+
 omit [Fintype V] in
 /-- Membership in the side of a taxon at an edge `e`, through a predicate `σ` that is true on
 exactly one side of `e`. -/
@@ -136,19 +162,26 @@ theorem pairwiseCompatible_splitSides (hT : T.IsTree) : PairwiseCompatible (spli
     (σ' := fun v => (σ' (φ y) ↔ σ' v)) hτ hτ' (x₁ := φ z₁) (x₂ := φ z₂) (x₃ := φ z₃)
     (x₄ := φ z₄) ⟨h₁, k₁⟩ ⟨h₂, k₂⟩ ⟨h₃, k₃⟩ ⟨h₄, k₄⟩
 
-/-! ### Compatible splits -/
+/-! ### Compatible splits
 
+The compatibility of two splits `A | Aᶜ` and `B | Bᶜ`, in the form of
+`Phylogenetics.SplitsEquivalence.PairwiseCompatible`: one of the four intersections of their sides
+is empty. -/
+
+/-- Compatibility does not depend on the order of the two splits. -/
 theorem compat_symm {A B : Set X} (h : A ∩ B = ∅ ∨ A ∩ Bᶜ = ∅ ∨ Aᶜ ∩ B = ∅ ∨ Aᶜ ∩ Bᶜ = ∅) :
     B ∩ A = ∅ ∨ B ∩ Aᶜ = ∅ ∨ Bᶜ ∩ A = ∅ ∨ Bᶜ ∩ Aᶜ = ∅ := by
   rw [Set.inter_comm B A, Set.inter_comm B Aᶜ, Set.inter_comm Bᶜ A, Set.inter_comm Bᶜ Aᶜ]
   tauto
 
+/-- Compatibility does not depend on the side that represents the second split. -/
 theorem compat_compl_right {A B : Set X}
     (h : A ∩ B = ∅ ∨ A ∩ Bᶜ = ∅ ∨ Aᶜ ∩ B = ∅ ∨ Aᶜ ∩ Bᶜ = ∅) :
     A ∩ Bᶜ = ∅ ∨ A ∩ Bᶜᶜ = ∅ ∨ Aᶜ ∩ Bᶜ = ∅ ∨ Aᶜ ∩ Bᶜᶜ = ∅ := by
   rw [compl_compl]
   tauto
 
+/-- Compatibility does not depend on the side that represents the first split. -/
 theorem compat_compl_left {A B : Set X}
     (h : A ∩ B = ∅ ∨ A ∩ Bᶜ = ∅ ∨ Aᶜ ∩ B = ∅ ∨ Aᶜ ∩ Bᶜ = ∅) :
     Aᶜ ∩ B = ∅ ∨ Aᶜ ∩ Bᶜ = ∅ ∨ Aᶜᶜ ∩ B = ∅ ∨ Aᶜᶜ ∩ Bᶜ = ∅ :=
@@ -218,6 +251,7 @@ section Lam
 variable {M : Set (Set X)} {x₀ : X}
 
 omit [Fintype V] in
+/-- A node other than the root is a side avoiding `x₀`. -/
 theorem lamNode_mem {a : LamNode (rootedSides M x₀)} (ha : a ≠ lamRoot _) :
     a.1 ∈ M ∧ x₀ ∉ a.1 := by
   rcases a with ⟨A, hA | rfl⟩
