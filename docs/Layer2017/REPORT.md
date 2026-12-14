@@ -362,9 +362,10 @@ those that the paper's argument uses. It passes, with the differences recorded i
 
 ## 10. The paper in the literature
 
-Searched on 2026-12-13: Crossref, Semantic Scholar and OpenAlex for the works that cite the paper,
-web search for results on the square roots of tree metrics and for formalizations, and the
-repositories of this collection.
+Searched on 2026-12-13: Crossref, Semantic Scholar and OpenAlex for the works that cite the paper;
+arXiv and web search for results on the square roots of tree metrics, negative type, effective
+resistance and the spectra of tree metrics, and for formalizations; and the repositories of this
+collection.
 
 ### Before the paper
 
@@ -386,6 +387,28 @@ repositories of this collection.
   affinely independent, so for the nodes of a tree with positive edge lengths this is Theorem 2. The
   paper does not cite this work, and this audit read only the abstracts and Doust and Weston's
   account, not Hjorth et al.'s proof.
+- **Effective resistance.** With the edge lengths read as resistances, the tree distance between two
+  nodes is their effective resistance, a metric on the nodes of any connected graph (Klein and
+  Randić, [J. Math. Chem. 12, 1993](https://doi.org/10.1007/BF01164627)), and
+  `R_uv = (e_u − e_v)ᵀ L⁺ (e_u − e_v)` for the Laplacian `L` with conductances `1/w(e)`. So
+  `−½ F D F` on all the nodes of the tree is `L⁺`, and Section 2's configuration of the nodes is, up
+  to an isometry, Fiedler's simplex of the weighted tree, whose squared edge lengths are the
+  effective resistances (Fiedler, [*Matrices and Graphs in Geometry*, 2011](https://doi.org/10.1017/CBO9780511973611);
+  Devriendt, [Linear Algebra Appl. 639, 2022](https://doi.org/10.1016/j.laa.2022.01.002)). That it is
+  a simplex, its vertices affinely independent, is Theorem 2 for all the nodes. On the taxa,
+  `−½ F D F` is the pseudo-inverse of the Schur complement of `L` onto the leaves, since the Schur
+  complement keeps the effective resistances between the remaining nodes (Dörfler and Bullo,
+  [IEEE Trans. Circuits Syst. I 60, 2013](https://doi.org/10.1109/TCSI.2012.2215780)); this identity
+  was also checked numerically for this audit. Stone and Griffing
+  ([Linear Algebra Appl. 431, 2009](https://doi.org/10.1016/j.laa.2009.06.024)) showed that the
+  Fiedler vector of that Schur complement splits the leaves along an edge of the tree (in the form
+  restated by Aizenbud et al., [arXiv 2102.13276](https://arxiv.org/abs/2102.13276), Theorem 4.3;
+  checked numerically here on random trees), so the first
+  principal coordinate of the configuration of the taxa separates them by a split of the tree; this
+  bears on the conclusion's remark that the embedding shows how the tree is reflected in individual
+  principal components. Griffing, Lynch and Stone
+  ([Linear Algebra Appl. 438, 2013](https://doi.org/10.1016/j.laa.2012.10.005)) relate the other
+  eigenvectors to the tree. The paper cites none of this work.
 - **De Vienne, Aguileta and Ollier** ([Syst. Biol. 60, 2011](https://doi.org/10.1093/sysbio/syr066))
   observed that the square roots of tree distances are Euclidean, through the covariance of a
   diffusion on the tree, and used the configuration for principal coordinates analysis; their
@@ -449,16 +472,18 @@ Equivalence Theorem and neighbor joining, which this formalization uses or cites
   and Felsenstein's contrasts correspond to an orthogonal basis of the directions of that span. What
   is needed: a model of Brownian motion on the tree (the covariance `Σ` is formalized, the process is
   not) and the identification of the estimators with projections.
-- **An explicit radius for Section 4.** [`exists_posSemidef_of_near`](../../Layer2017/MDS.lean#L313) gives some `ε > 0`, by
-  compactness. With `λ₊` the smallest positive eigenvalue of `H`, a symmetric error of at most `ε`
-  in each entry changes `H` by at most `nε/2` in operator norm, so `ε < 2λ₊/n` suffices (Weyl's
-  inequality; checked on paper only). To aim for: a lower bound on `λ₊` from the edge lengths of the
-  tree, for which Doust and Weston's quantified negative type of finite metric trees is a starting
-  point. In the way: Weyl's inequality for real symmetric matrices in Mathlib's form.
 - **Split systems and networks.** The construction applies to any weighted system of splits, with one
-  coordinate for each split: Lemma 1 and Theorem 1 hold with "the splits separating both pairs" for
-  the common subpath. Which split systems keep Theorem 2 (affine independence) and Corollary 1, for
-  instance circular split systems, is open here.
+  coordinate for each split. Lemma 1 holds, and the dot product of Theorem 1 becomes a sum over the
+  splits that separate both pairs, with signs that need no longer agree. Theorem 2 holds as soon as the
+  trivial splits have positive weights, since each taxon then has a coordinate of its own. A
+  bipartition compatible with every split still gives orthogonal affine spans, but the converse of
+  Corollary 1 fails: on four taxa in the circular order `1, 3, 2, 4`, with equal weights on the splits
+  `13 | 24` and `14 | 23`, the spans of `{1, 2}` and `{3, 4}` are orthogonal
+  (`(Ψ(1) − Ψ(2)) · (Ψ(3) − Ψ(4)) = w − w = 0`) while `12 | 34` is compatible with neither split
+  (checked on paper only). To aim for: that orthogonality characterizes compatibility for generic
+  weights, and the analogue for networks with effective resistances, where a cut vertex makes the
+  spans of the two sides orthogonal, so that the splits of the tree of blobs are seen in the
+  configuration.
 - **The approximate geometry of Section 5.** The paper's third and fourth algorithms rest on exact
   orthogonality; a quantitative version, bounding how far BIONJ's `λ` and the third algorithm's can
   differ when `D̂` is within `ε` of a tree metric, would make the comparison precise.
@@ -484,6 +509,18 @@ Equivalence Theorem and neighbor joining, which this formalization uses or cites
   bipartition compatible with every split of `T` that is not one of them separates the branches at a
   single node; inserting an edge there gives a tree with the bipartition as a split, which any binary
   resolution keeps. Checked on paper only.
+- **Theorem 2 from the Laplacian.** Since `−½ F D F` on all the nodes is the pseudo-inverse `L⁺` of the
+  weighted Laplacian, of rank `m − 1` with kernel spanned by `𝟙` (Section 10), a combination
+  `∑ cᵥ Ψ(v)` with `∑ cᵥ = 0` vanishes only if `cᵀ L⁺ c = 0`, that is `c = 0`: the images of all the
+  nodes are affinely independent, with no induction. Checked on paper, and the identity numerically.
+- **An explicit radius for the perturbation of Section 4** (E4). [`exists_posSemidef_of_near`](../../Layer2017/MDS.lean#L313) gives some
+  `ε > 0`, by compactness. With `λ₊` the smallest positive eigenvalue of `H`, a symmetric error of at
+  most `ε` in each entry changes `H` by at most `nε/2` in operator norm, so `ε < 2λ₊/n` suffices
+  (Weyl's inequality). On the taxa, `H` is the pseudo-inverse of the Schur complement of `L`, whose
+  largest eigenvalue is at most that of `L`, at most `2 max_v ∑_{e ∋ v} 1/w(e)`; so
+  `λ₊ ≥ 1 / (2 max_v ∑_{e ∋ v} 1/w(e))`, and errors below `1 / (n max_v ∑_{e ∋ v} 1/w(e))` keep `Ĥ`
+  positive semidefinite. Checked on paper, and the bound on `λ₊` numerically on random trees; not in
+  Lean, where it needs Weyl's inequality and the Schur complement of Laplacians.
 
 ### The formalization
 

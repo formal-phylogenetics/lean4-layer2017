@@ -135,12 +135,14 @@ Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain),
 
 ## Related work and credits
 
-- The square root embedding of tree metrics is due to de Vienne, Aguileta and Ollier (2011). That the
-  points of any finite metric tree are affinely independent after this embedding, which is Theorem
-  2, was known in the language of negative type (Hjorth, Lisoněk, Markvorsen and Thomassen 1998),
-  which the paper does not cite. DEPP (Jiang et al. 2023) and its successors use the configuration;
-  the repository of DEPP in this collection formalizes the part of Section 2 and Theorem 2 that
-  concerns the taxa ([report, Section 10](docs/Layer2017/REPORT.md#10-the-paper-in-the-literature)).
+- The square root embedding of tree metrics is due to de Vienne, Aguileta and Ollier (2011). Work
+  that the paper does not cite bears on it: Theorem 2 was known in the language of negative type
+  (Hjorth, Lisoněk, Markvorsen and Thomassen 1998); the configuration of all the nodes is, up to an
+  isometry, Fiedler's simplex of the tree with the edge lengths as resistances; and by Stone and
+  Griffing (2009) its first principal coordinate on the taxa separates them along a split of the
+  tree. DEPP (Jiang et al. 2023) and its successors use the configuration; the repository of DEPP
+  in this collection formalizes the part of Section 2 and Theorem 2 that concerns the taxa
+  ([report, Section 10](docs/Layer2017/REPORT.md#10-the-paper-in-the-literature)).
 - The formalization was written by Claude (Anthropic) in Claude Code, at the request of The-Anh
   Vu-Le, with the [formalize-math-paper](https://github.com/vltanh/formalize-math-paper) skill; how
   it was made is in [`docs/Layer2017/CREDITS.md`](docs/Layer2017/CREDITS.md).
