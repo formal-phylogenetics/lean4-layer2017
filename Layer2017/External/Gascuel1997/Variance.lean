@@ -35,7 +35,9 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
 theorem variance_center {Y₁ Y₂ : Ω → ℝ} (h₁ : MemLp Y₁ 2 P) (h₂ : MemLp Y₂ 2 P) (l : ℝ) :
     variance (fun ω => l * Y₁ ω + (1 - l) * Y₂ ω) P =
       l ^ 2 * variance Y₁ P + (1 - l) ^ 2 * variance Y₂ P + 2 * l * (1 - l) * covariance Y₁ Y₂ P := by
-  sorry
+  rw [variance_fun_add (h₁.const_mul l) (h₂.const_mul (1 - l)), variance_const_mul,
+    variance_const_mul, covariance_const_mul_left, covariance_const_mul_right]
+  ring
 
 /-- **Gascuel (1997)**, the quantity minimized by BIONJ with its Eq. (8) (`gascuel1997:objective`):
 when the covariance is `cov_{1i,2i} = ½ (v_{1i} + v_{2i} − v_{12})` (Eq. (8)), the variance of
@@ -45,6 +47,7 @@ theorem variance_center_model {Y₁ Y₂ : Ω → ℝ} (h₁ : MemLp Y₁ 2 P) (
     (hcov : covariance Y₁ Y₂ P = (v₁ + v₂ - v₁₂) / 2) (l : ℝ) :
     variance (fun ω => l * Y₁ ω + (1 - l) * Y₂ ω) P =
       l ^ 2 * v₁ + l * (1 - l) * (v₁ + v₂ - v₁₂) + (1 - l) ^ 2 * v₂ := by
-  sorry
+  rw [variance_center h₁ h₂, hv₁, hv₂, hcov]
+  ring
 
 end External.Gascuel1997
