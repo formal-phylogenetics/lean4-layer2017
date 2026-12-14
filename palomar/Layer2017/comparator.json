@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Layer2017.Challenge",
+  "solution_module": "Layer2017.Solution",
+  "theorem_names": [
+    "Layer2017Challenge.theorem1",
+    "Layer2017Challenge.theorem1_subpath",
+    "Layer2017Challenge.theorem1_norm",
+    "Layer2017Challenge.proposition1",
+    "Layer2017Challenge.theorem2",
+    "Layer2017Challenge.theorem3",
+    "Layer2017Challenge.corollary1",
+    "Layer2017Challenge.four_point",
+    "Layer2017Challenge.mds",
+    "Layer2017Challenge.any_lambda",
+    "Layer2017Challenge.bionj_centroid"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
