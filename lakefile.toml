@@ -13,13 +13,13 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "Phylogenetics"
 git = "https://github.com/formal-phylogenetics/lean4-phylogenetics"
-rev = "3fcabfd7d191990dda268b0b3968d945b65eb59a"
+rev = "10b63503e039bd264af3d7a6f9b680b67d77fb00"
 
 # The hub of this paper: Phylogenetic geometry.
 [[require]]
 name = "PhyloGeometry"
 git = "https://github.com/formal-phylogenetics/lean4-phylo-geometry"
-rev = "af37fc2c7f94f62f85788f981601424833a47485"
+rev = "89b49438b268105eabb6843bc800a4f2c832f5ee"
 
 [[require]]
 name = "mathlib"
