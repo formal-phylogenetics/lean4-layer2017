@@ -102,7 +102,7 @@ automation:
       framework: "Claude Code 2.1.346 (VS Code extension, Claude Agent SDK)"
       tool_setup: "The formalize-math-paper skill, version 4.8.1 (https://github.com/vltanh/formalize-math-paper), with the conventions of the collection of lean4-phylogenetics; a main agent (claude-opus-5-5) that wrote the statements, the Challenge, the proofs of Sections 2 and 3, the Solution and the audit, compiling against a local Lean toolchain (Lean and Mathlib v4.37.0-rc1), and 5 sub-agents (claude-opus-5-5, at most 3 at once): one that checked the statements against the paper, three that wrote proofs in parallel (generalized splits and bridges; Section 4 and the footnote; Section 5, Gascuel and the figures), and one that wrote the report and the documents."
       cost:
-        wall_time: "1.6 hours elapsed (2026-12-13 21:09 to 22:48 UTC-8) to the report; 1.5 hours of sub-agent working time; tokens of the sub-agents: 0.63 M output, 1.36 M input, 63 M cache reads; the main session (0.46 M output, 0.70 M input, 105 M cache reads) worked on this formalization and on that of DEPP in turns, and its figures cover both"
+        wall_time: "1.8 hours elapsed (2026-12-13 21:09 to 22:59 UTC-8) to the report; 1.7 hours of sub-agent working time; tokens of the sub-agents: 0.70 M output, 1.47 M input, 84 M cache reads; the main session (0.46 M output, 0.70 M input, 105 M cache reads) worked on this formalization and on that of DEPP in turns, and its figures cover both"
         spend_usd: "not tracked"
         hardware: "local machine for Lean; models via API"
       prompting_notes: "The maintainer asked, in the session formalizing DEPP, to formalize the whole paper as an entry of its own with the formalize-math-paper skill."
