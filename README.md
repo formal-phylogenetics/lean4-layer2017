@@ -103,7 +103,7 @@ carries out in place ([Section 7](docs/Layer2017/REPORT.md#7-departures-from-the
 
 The submission is in [`palomar/Layer2017/`](palomar/Layer2017): [`Challenge.lean`](palomar/Layer2017/Challenge.lean) (the statements of
 record, in Mathlib's vocabulary), [`Solution.lean`](palomar/Layer2017/Solution.lean) (their proofs from the library),
-[`comparator.json`](palomar/Layer2017/comparator.json) and `formalization.yaml`. Run Comparator with
+[`comparator.json`](palomar/Layer2017/comparator.json) and [`formalization.yaml`](palomar/Layer2017/formalization.yaml). Run Comparator with
 
 ```sh
 lake env lake comparator --config=palomar/Layer2017/comparator.json
