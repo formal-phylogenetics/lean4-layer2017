@@ -69,7 +69,8 @@ theorem isShift_addConst (δ : ι → ι → ℝ) (v : ι) (c : ℝ) (S : Finset
   ⟨fun i => if i = v then c else 0, fun i _ => by simp [addConst],
     fun _ _ _ _ hij => addConst_eq δ v c hij⟩
 
-/-- The row sums of a shift: `∑_{k ∈ S} δ'_{ik} = ∑_{k ∈ S} δ_{ik} + (|S| − 2) c_i + ∑_{k ∈ S} c_k`. -/
+/-- The row sums of a shift:
+`∑_{k ∈ S} δ'_{ik} = ∑_{k ∈ S} δ_{ik} + (|S| − 2) c_i + ∑_{k ∈ S} c_k`. -/
 theorem sum_shift {δ δ' : ι → ι → ℝ} {S : Finset ι} {c : ι → ℝ}
     (h0 : ∀ i ∈ S, δ' i i = δ i i) (h1 : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → δ' i j = δ i j + c i + c j)
     {i : ι} (hi : i ∈ S) :
