@@ -41,12 +41,12 @@ How it was made:
   literature.
 
 Figures, from 2026-12-13 21:09 PST (UTC−8), the maintainer's request, to the commit that completes
-[`REPORT.md`](REPORT.md), at 22:59:
+[`REPORT.md`](REPORT.md), at 23:01:
 
-- elapsed time: 1.8 hours;
-- sub-agents of this repository: 5, at most 3 running at once, 1.7 hours of working time in all,
-  380 tool calls; tokens: 0.70 M output, 1.47 M input, 84 M cache reads; model calls:
-  `claude-opus-5-5` 361;
+- elapsed time: 1.9 hours;
+- sub-agents of this repository: 5, at most 3 running at once, 1.8 hours of working time in all,
+  389 tool calls; tokens: 0.71 M output, 1.48 M input, 89 M cache reads; model calls:
+  `claude-opus-5-5` 371;
 - the main session: 228 tool calls; tokens: 0.46 M output, 0.70 M input, 105 M cache reads; model
   calls: `claude-opus-5-5` 220.
 
