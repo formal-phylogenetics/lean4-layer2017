@@ -1,0 +1,47 @@
+name = "Layer2017"
+version = "0.1.0"
+keywords = ["math", "phylogenetics"]
+description = "A Lean 4 formalization of Layer, Rhodes 2017, Phylogenetic Trees and Euclidean Embeddings"
+defaultTargets = ["Layer2017", "Palomar"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+# The root of the collection: the shared library of phylogenetics.
+[[require]]
+name = "Phylogenetics"
+git = "https://github.com/formal-phylogenetics/lean4-phylogenetics"
+rev = "3fcabfd7d191990dda268b0b3968d945b65eb59a"
+
+# The hub of this paper: Phylogenetic geometry.
+[[require]]
+name = "PhyloGeometry"
+git = "https://github.com/formal-phylogenetics/lean4-phylo-geometry"
+rev = "af37fc2c7f94f62f85788f981601424833a47485"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+# Every module of the project is in Layer2017/, but its Challenge and its Solution, which are in
+# palomar/ (lean4-phylogenetics, docs/CONVENTIONS.md, Sections 2 and 3). Lake fails on a glob whose
+# directory, or a root whose file, does not exist.
+
+# The paper's library, in the namespace Layer2017: general mathematics in Layer2017/Basic/, the
+# results the paper cites in Layer2017/External/, the definitions of the Challenge in
+# Layer2017/Defs.lean, and the paper's sections.
+[[lean_lib]]
+name = "Layer2017"
+globs = ["Layer2017.+"]
+
+# The paper's Challenge and Solution, the modules Layer2017.Challenge and Layer2017.Solution of
+# the source directory palomar/ (Comparator: palomar/Layer2017/comparator.json). Declared last:
+# Lake gives a module to the last library whose patterns match it, and the glob above matches
+# these names when the paper's name is the root.
+[[lean_lib]]
+name = "Palomar"
+srcDir = "palomar"
+roots = ["Layer2017.Challenge", "Layer2017.Solution"]
