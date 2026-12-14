@@ -39,13 +39,12 @@ from pathlib import Path
 
 # ---- configuration -------------------------------------------------------------------------
 # The Markdown documents to process.
-DOCS = ['README.md', 'docs/Depp/REPORT.md', 'docs/Depp/CREDITS.md',
-        'Depp/Basic/README.md', 'Depp/External/README.md',
-        'Depp/External/LayerRhodes2017/README.md', 'Depp/External/Buneman1974/README.md',
-        'Depp/External/PolitisRomanoWolf1999/README.md']
+DOCS = ['README.md', 'docs/Layer2017/REPORT.md', 'docs/Layer2017/CREDITS.md',
+        'Layer2017/Basic/README.md', 'Layer2017/External/README.md',
+        'Layer2017/External/Gascuel1994/README.md', 'Layer2017/External/Gascuel1997/README.md']
 # Namespaces in which the documents name declarations without their prefix, most specific last:
 # the paper's library, then its Challenge.
-NAMESPACES = ['Depp', 'DeppChallenge']
+NAMESPACES = ['Layer2017', 'Layer2017Challenge']
 # With several papers in one repository (references/multi-paper.md): the namespaces of the documents
 # in each top-level directory, tried before `NAMESPACES`, so that a short name in a paper's documents
 # names that paper's declaration; the first namespace that declares a name wins, and the longest
@@ -57,26 +56,26 @@ NAMESPACES_BY_DIR = {}
 # `PaperName.Basic.…`) and the Challenge and the Solution (`PaperName.Challenge`,
 # `PaperName.Solution`). With several papers, the project's root and every paper's name (the root
 # of its Challenge and Solution): ('ProjectName', 'PaperA', 'PaperB').
-MODULE_ROOTS = ('Depp',)
+MODULE_ROOTS = ('Layer2017',)
 # The module whose declarations win when a name is declared in several modules: the Challenge,
 # whose theorems the Solution restates. With several papers, a tuple of modules, one per paper
 # (each Challenge repeats its own paper's definitions): ('PaperA.Challenge', 'PaperB.Challenge').
 # In a package with Palomar entries, the library's definitions first, then the Challenges; the
 # first module of the tuple that declares a name wins.
-PREFERRED_MODULE = 'Depp.Challenge'
+PREFERRED_MODULE = 'Layer2017.Challenge'
 # The source directory of each module root whose `lean_lib` has a `srcDir` other than the
 # repository root: the Challenges and Solutions are in `palomar/`. With several papers, one entry
 # per paper: {'PaperA': 'palomar', 'PaperB': 'palomar'}. A root can have modules in both places
 # (with one paper, `PaperName.Challenge` in `palomar/` and `PaperName.Main` at the root): a module
 # is looked for in its root's source directory first, then at the repository root.
-SOURCE_DIRS = {'Depp': 'palomar'}
+SOURCE_DIRS = {'Layer2017': 'palomar'}
 # Directories, besides the document's own and the repository root, against which the paths in the
 # documents of a given directory are resolved: a code span `REPORT.md` in the README names
 # `docs/PaperName/REPORT.md`, and `Challenge.lean` names `palomar/PaperName/Challenge.lean`. With
 # several papers, give each paper's document directory its own Palomar directory, and the umbrella
 # README none: {'': ['.github/workflows'], 'docs/PaperA': ['palomar/PaperA'], …}.
-PATH_BASES = {'': ['.github/workflows', 'docs/Depp', 'palomar/Depp'],
-              'docs/Depp': ['palomar/Depp']}
+PATH_BASES = {'': ['.github/workflows', 'docs/Layer2017', 'palomar/Layer2017'],
+              'docs/Layer2017': ['palomar/Layer2017']}
 # Paths that are never linked, whether or not git ignores them: the working notes, which are not
 # published. Any other path that git ignores is not linked either.
 PRIVATE = ('notes',)
