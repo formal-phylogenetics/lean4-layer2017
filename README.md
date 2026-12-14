@@ -1,5 +1,7 @@
 # Layer, Rhodes 2017, in Lean
 
+[![Lean Action CI](https://github.com/formal-phylogenetics/lean4-layer2017/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/formal-phylogenetics/lean4-layer2017/actions/workflows/lean_action_ci.yml)
+
 A Lean 4 formalization of Mark Layer and John A. Rhodes (2017), "Phylogenetic trees and Euclidean
 embeddings", *Journal of Mathematical Biology* 74:99–111,
 [doi:10.1007/s00285-016-1018-0](https://doi.org/10.1007/s00285-016-1018-0) (arXiv
