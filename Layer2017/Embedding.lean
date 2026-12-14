@@ -77,7 +77,73 @@ Euclidean distance between `Ψ_v(x₁)` and `Ψ_v(x₂)` is `√(w₁ + w₂) = 
 theorem fig1 {w : Sym2 (Fin 4) → ℝ} (h₁ : 0 ≤ w s(0, 1)) (h₂ : 0 ≤ w s(0, 2)) :
     ‖sqrtEmbedding star3 w 0 1 - sqrtEmbedding star3 w 0 2‖ = √(w s(0, 1) + w s(0, 2)) ∧
       w s(0, 1) + w s(0, 2) = treeDist star3 w 1 2 := by
-  sorry
+  -- the star is a tree, with the edges `s(0, 1)`, `s(0, 2)`, `s(0, 3)`
+  have hadj : ∀ a b : Fin 4,
+      star3.Adj a b ↔ s(a, b) ∈ ({s(0, 1), s(0, 2), s(0, 3)} : Finset (Sym2 (Fin 4))) := by
+    intro a b
+    rw [star3, SimpleGraph.fromRel_adj]
+    revert a b
+    decide
+  have hT : star3.IsTree := by
+    rw [SimpleGraph.isTree_iff_connected_and_card]
+    refine ⟨⟨fun u v => ?_⟩, ?_⟩
+    · have h0 : ∀ x, star3.Reachable 0 x := fun x => by
+        by_cases hx : x = 0
+        · subst hx
+          exact SimpleGraph.Reachable.refl _
+        · exact ((hadj 0 x).2 (by revert x; decide)).reachable
+      exact (h0 u).symm.trans (h0 v)
+    · have hE : star3.edgeSet = ↑({s(0, 1), s(0, 2), s(0, 3)} : Finset (Sym2 (Fin 4))) := by
+        ext e
+        induction e using Sym2.ind with
+        | _ a b => rw [SimpleGraph.mem_edgeSet, hadj, Finset.mem_coe]
+      rw [hE, Nat.card_coe_set_eq, Set.ncard_coe_finset, Nat.card_eq_fintype_card,
+        Fintype.card_fin]
+      decide
+  -- the paths from `v = 0` to `x₁ = 1` and `x₂ = 2`, and between them
+  have a01 : star3.Adj 0 1 := (hadj 0 1).2 (by decide)
+  have a02 : star3.Adj 0 2 := (hadj 0 2).2 (by decide)
+  have ne : s(0, 1) ≠ (s(0, 2) : Sym2 (Fin 4)) := by decide
+  have p01 : pathEdges star3 0 1 = {s(0, 1)} := by
+    rw [pathEdges_eq_of_isPath hT (.cons a01 .nil) (by simp)]
+    ext e
+    simp
+  have p02 : pathEdges star3 0 2 = {s(0, 2)} := by
+    rw [pathEdges_eq_of_isPath hT (.cons a02 .nil) (by simp)]
+    ext e
+    simp
+  have p12 : pathEdges star3 1 2 = {s(0, 1), s(0, 2)} := by
+    rw [pathEdges_eq_of_isPath hT (.cons a01.symm (.cons a02 .nil)) (by simp)]
+    ext e
+    simp [Sym2.eq_swap (a := (1 : Fin 4)) (b := 0)]
+  -- the squared coordinates of `Ψ_v(x₁) − Ψ_v(x₂)`: `w₁` on `s(0, 1)`, `w₂` on `s(0, 2)`, and `0`
+  -- elsewhere
+  have hcoord : ∀ e : star3.edgeSet,
+      ‖(sqrtEmbedding star3 w 0 1 - sqrtEmbedding star3 w 0 2) e‖ ^ 2 =
+        (if (e : Sym2 (Fin 4)) = s(0, 1) then w e else 0) +
+          (if (e : Sym2 (Fin 4)) = s(0, 2) then w e else 0) := by
+    intro e
+    rw [PiLp.sub_apply, sqrtEmbedding_apply, sqrtEmbedding_apply, p01, p02]
+    simp only [mem_singleton]
+    by_cases k₁ : (e : Sym2 (Fin 4)) = s(0, 1) <;> by_cases k₂ : (e : Sym2 (Fin 4)) = s(0, 2)
+    · exact absurd (k₁.symm.trans k₂) ne
+    · simp only [k₂, ↓reduceIte]
+      simp only [k₁, ↓reduceIte, sub_zero, Real.norm_eq_abs, sq_abs, Real.sq_sqrt h₁, add_zero]
+    · simp only [k₁, ↓reduceIte]
+      simp only [k₂, ↓reduceIte, zero_sub, norm_neg, Real.norm_eq_abs, sq_abs, Real.sq_sqrt h₂,
+        zero_add]
+    · simp only [k₁, k₂, ↓reduceIte, sub_zero, norm_zero]
+      norm_num
+  refine ⟨?_, ?_⟩
+  · rw [EuclideanSpace.norm_eq]
+    simp_rw [hcoord]
+    rw [Fintype.sum_eq_add ⟨s(0, 1), a01⟩ ⟨s(0, 2), a02⟩
+      (fun h => ne (congrArg Subtype.val h)) fun x hx => ?_]
+    · simp only [ne, ne.symm, ↓reduceIte, add_zero, zero_add]
+    · have k₁ : (x : Sym2 (Fin 4)) ≠ s(0, 1) := fun h => hx.1 (Subtype.ext h)
+      have k₂ : (x : Sym2 (Fin 4)) ≠ s(0, 2) := fun h => hx.2 (Subtype.ext h)
+      simp only [k₁, k₂, ↓reduceIte, add_zero]
+  · rw [treeDist, p12, sum_pair ne]
 
 /-- **Lemma 1** (`lem:posneglemma`): the `e`-coordinate of `Ψ_v(v₁) − Ψ_v(v₂)` is `√w(e)` when
 `e ∈ P_{v,v₁}` and `e ∉ P_{v,v₂}`, `−√w(e)` when `e ∈ P_{v,v₂}` and `e ∉ P_{v,v₁}`, and `0`

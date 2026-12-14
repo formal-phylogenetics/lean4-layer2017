@@ -75,7 +75,7 @@ theorem quartet_connected : quartet.Connected := by
   exact ⟨fun u v => (h u).trans (h v).symm⟩
 
 theorem quartet_isTree : quartet.IsTree := by
-  -- a connected graph on six nodes with five edges
+  -- a connected graph with one edge fewer than nodes
   rw [SimpleGraph.isTree_iff_connected_and_card, quartet_edgeSet, Nat.card_coe_set_eq,
     Set.ncard_coe_finset, Nat.card_eq_fintype_card, Fintype.card_fin]
   exact ⟨quartet_connected, by decide⟩
