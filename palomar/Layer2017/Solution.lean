@@ -74,14 +74,14 @@ theorem theorem2 (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v : V) {L 
 common, (b) the affine spans of their images are orthogonal, (c) the vectors across form acute or
 right angles: (a) ↔ (b) and (a) ↔ (c). -/
 theorem theorem3 (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v : V) {L₁ L₂ : Set V}
-    (hL : Disjoint L₁ L₂) :
+    (_hL : Disjoint L₁ L₂) :
     (Disjoint (spanEdges T L₁) (spanEdges T L₂) ↔
       vectorSpan ℝ (sqrtEmbedding T w v '' L₁) ⟂ vectorSpan ℝ (sqrtEmbedding T w v '' L₂)) ∧
     (Disjoint (spanEdges T L₁) (spanEdges T L₂) ↔
       ∀ v₁ ∈ L₁, ∀ v₂ ∈ L₁, ∀ w₁ ∈ L₂, ∀ w₂ ∈ L₂,
         InnerProductGeometry.angle (sqrtEmbedding T w v v₁ - sqrtEmbedding T w v w₁)
           (sqrtEmbedding T w v v₂ - sqrtEmbedding T w v w₂) ≤ Real.pi / 2) :=
-  Layer2017.theorem3 hT hw v hL
+  Layer2017.theorem3 hT hw v L₁ L₂
 
 /-- **Corollary 1**: a bipartition `X₁ | X₂` of the taxa is a generalized split exactly when the
 affine spans of `Ψ(X₁)` and `Ψ(X₂)` are orthogonal, and exactly when the vectors across form acute or
@@ -119,7 +119,7 @@ theorem mds [Fintype X] (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (φ 
           (WithLp.toLp 2 fun i => M i y) = √(treeDist T w (φ x) (φ y)) := by
   obtain ⟨M, hM⟩ := Layer2017.exists_factorization hT hw φ
   refine ⟨Layer2017.doublyCentered_posSemidef hT hw φ, M, hM, fun i => ?_,
-    Layer2017.dist_columns hT hw φ hM⟩
+    Layer2017.dist_columns hT φ hM⟩
   have h := congrArg (fun z : EuclideanSpace ℝ _ => z i) (Layer2017.sum_columns _ hM)
   simpa [Layer2017.column] using h
 

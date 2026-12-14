@@ -69,6 +69,7 @@ meta def paperResults : List (String × Name) :=
    ("Theorem 1, norm", ``Layer2017.theorem1_norm),
    ("Section 2: base node and Eq. (1)", ``Layer2017.inner_sqrtEmbedding_base),
    ("Proposition 1", ``Layer2017.proposition1_fin),
+   ("Proposition 1, with one coordinate for each edge", ``Layer2017.proposition1),
    ("Section 2: base node, isometry", ``Layer2017.exists_isometry_base),
    ("Section 2: order of the edges", ``Layer2017.sqrtEmbeddingFin_reorder),
    ("Section 2: signs", ``Layer2017.exists_isometry_signed),
@@ -103,7 +104,7 @@ meta def paperResults : List (String × Name) :=
    ("Section 5: the variances", ``Layer2017.bionj_variance),
    ("Section 5: BIONJ and the third algorithm", ``Layer2017.isMinOn_gObjective),
    ("Section 5: expressed by the dissimilarities", ``Layer2017.norm_sum_smul_eq),
-   ("Figure 3: the segment is orthogonal", ``Layer2017.inner_sub_eq_zero_of_split),
+   ("Figure 3: the segment is orthogonal", ``Layer2017.fig3_orthogonal),
    ("Figure 3: the caption's second segment", ``Layer2017.fig3_not_orthogonal),
    ("Conclusion: rank of H", ``Layer2017.rank_doublyCentered)]
 

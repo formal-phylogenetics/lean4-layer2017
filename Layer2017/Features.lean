@@ -54,7 +54,7 @@ theorem angle_lt_pi_div_two_of_inner_pos {E : Type*} [NormedAddCommGroup E]
 theorem norm_sub_sq_four_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (a b c d : E) :
     ‖a - c‖ ^ 2 + ‖b - d‖ ^ 2 - ‖a - d‖ ^ 2 - ‖b - c‖ ^ 2 = 2 * ⟪a - b, d - c⟫ := by
-  simp only [@norm_sub_sq_real, inner_sub_left, inner_sub_right, real_inner_comm]
+  simp only [@norm_sub_sq_real, inner_sub_left, inner_sub_right]
   ring
 
 /-- `‖a − c‖² + ‖b − d‖² − ‖a − b‖² − ‖c − d‖² = 2 (a − d) · (b − c)`. -/
@@ -69,6 +69,7 @@ theorem norm_sub_sq_sqrtEmbedding (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 <
     ‖sqrtEmbedding T w v a - sqrtEmbedding T w v b‖ ^ 2 = treeDist T w a b := by
   rw [theorem1_norm hT hw, Real.sq_sqrt (treeDist_nonneg hw b a), treeDist_comm hT]
 
+omit [Fintype V] in
 /-- A path does not traverse an edge in both directions. -/
 theorem not_mem_pathDarts_symm (hT : T.IsTree) {d : T.Dart} {v u : V} (hd : d ∈ pathDarts T v u)
     (hs : d.symm ∈ pathDarts T v u) : False := by
@@ -118,13 +119,14 @@ theorem inner_eq_zero_iff_disjoint (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 
     constructor
     · intro h
       by_contra hne
-      exact (sum_pos hpos (nonempty_iff_ne_empty.2 hne)).ne' h
+      exact (sum_pos hpos (Finset.nonempty_of_ne_empty hne)).ne' h
     · intro h
       rw [h, sum_empty]
   rcases theorem1_orientation hT v₁ v₂ v₃ v₄ with h | h
   · rw [(theorem1 hT hw v v₁ v₂ v₃ v₄).1 h, key]
   · rw [(theorem1 hT hw v v₁ v₂ v₃ v₄).2 h, neg_eq_zero, key]
 
+omit [Fintype V] in
 /-- The orientation of a dart of a path of the tree, by sides: the path from `v` to `u` traverses
 `d` or `d.symm` when `d.edge` separates `v` from `u`. -/
 theorem mem_pathDarts_or_symm (hT : T.IsTree) {d : T.Dart} {v u : V}
@@ -134,6 +136,7 @@ theorem mem_pathDarts_or_symm (hT : T.IsTree) {d : T.Dart} {v u : V}
   · exact Or.inl (h ▸ hd₀)
   · exact Or.inr (h ▸ hd₀)
 
+omit [Fintype V] in
 /-- The reverse path traverses the reverse darts. -/
 theorem symm_mem_pathDarts_comm (hT : T.IsTree) {d : T.Dart} {v u : V} (hd : d ∈ pathDarts T v u) :
     d.symm ∈ pathDarts T u v := by
@@ -284,8 +287,7 @@ theorem angle_lt_pi_div_two_of_sep (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 
 equivalent: (a) the minimal spanning trees of `L₁` and `L₂` in `T` have no edges in common; (b) the
 affine spans of `Ψ(L₁)` and `Ψ(L₂)` are orthogonal; (c) for all `v₁, v₂ ∈ L₁`, `w₁, w₂ ∈ L₂`, the
 vectors `Ψ(v₁) − Ψ(w₁)` and `Ψ(v₂) − Ψ(w₂)` form an acute or right angle. -/
-theorem theorem3 (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v : V) {L₁ L₂ : Set V}
-    (hL : Disjoint L₁ L₂) :
+theorem theorem3 (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v : V) (L₁ L₂ : Set V) :
     (Disjoint (spanEdges T L₁) (spanEdges T L₂) ↔
       vectorSpan ℝ (sqrtEmbedding T w v '' L₁) ⟂ vectorSpan ℝ (sqrtEmbedding T w v '' L₂)) ∧
     (Disjoint (spanEdges T L₁) (spanEdges T L₂) ↔
@@ -373,18 +375,7 @@ theorem angle_le_pi_div_two (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) 
     angle (sqrtEmbedding T w v v₁ - sqrtEmbedding T w v u)
       (sqrtEmbedding T w v v₂ - sqrtEmbedding T w v u) ≤ π / 2 := by
   -- Theorem 3 with `L₁ = {v₁, v₂}` and `L₂ = {u}`, whose minimal spanning tree has no edge
-  by_cases h₁ : u = v₁
-  · subst h₁
-    simp
-  by_cases h₂ : u = v₂
-  · subst h₂
-    simp
-  have hd : Disjoint ({v₁, v₂} : Set V) {u} := by
-    rw [Set.disjoint_singleton_right]
-    rintro (h | h)
-    · exact h₁ h
-    · exact h₂ h
-  refine ((theorem3 hT hw v hd).2.1 ?_) v₁ (by simp) v₂ (by simp) u rfl u rfl
+  refine ((theorem3 hT hw v {v₁, v₂} {u}).2.1 ?_) v₁ (by simp) v₂ (by simp) u rfl u rfl
   rw [Set.disjoint_left]
   rintro e - ⟨a, ha, b, hb, he⟩
   rw [Set.mem_singleton_iff] at ha hb
@@ -415,7 +406,7 @@ theorem corollary1 [Fintype X] {φ : X → V} (hT : IsPhyloTree T φ) (hw : ∀ 
   have hdisjL : Disjoint (φ '' X₁) (φ '' X₁ᶜ) := by
     rw [Set.disjoint_image_iff hT.2.1]
     exact disjoint_compl_right
-  have h₃ := theorem3 hT.1 hw v hdisjL
+  have h₃ := theorem3 hT.1 hw v (φ '' X₁) (φ '' X₁ᶜ)
   have hgs : IsGeneralizedSplit T φ X₁ ↔ Disjoint (spanEdges T (φ '' X₁)) (spanEdges T (φ '' X₁ᶜ)) :=
     ⟨spanEdges_disjoint_of_isGeneralizedSplit hT, fun h =>
       isGeneralizedSplit_of_compatible hT h₁ h₂ ((spanEdges_disjoint_iff_compatible hT X₁).1 h)⟩

@@ -131,11 +131,10 @@ def join (δ : ι → ι → ℝ) (a b u : ι) (l : ℝ) : ι → ι → ℝ :=
 /-- **Gascuel (1994)**, the later behavior: joining two nodes by the same formula keeps a shift, on
 the new active nodes. -/
 theorem isShift_join {δ δ' : ι → ι → ℝ} {S : Finset ι} (h : IsShift δ δ' S) {a b u : ι}
-    (ha : a ∈ S) (hb : b ∈ S) (hu : u ∉ S \ {a, b}) (l : ℝ) :
+    (ha : a ∈ S) (hb : b ∈ S) (l : ℝ) :
     IsShift (join δ a b u l) (join δ' a b u l) (insert u (S \ {a, b})) := by
   -- the new node is shifted by `l c_a + (1 − l) c_b`, the others as before; this does not use
   -- that `u` is not an active node
-  have _ := hu
   obtain ⟨c, h0, h1⟩ := h
   have mem : ∀ k ∈ insert u (S \ {a, b}), k ≠ u → k ∈ S ∧ k ≠ a ∧ k ≠ b := by
     intro k hk hku

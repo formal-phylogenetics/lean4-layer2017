@@ -9,7 +9,9 @@ lem:posneglemma	lemma	1
 thm:subpath	theorem	1	lem:posneglemma
 sec2:base-independent	claim	1	thm:subpath
 prop:diffv	proposition	1	lem:posneglemma
-sec2:choices	claim	1	prop:diffv
+sec2:base-isometry	claim	1	prop:diffv
+sec2:reorder	claim	1
+sec2:signs	claim	1	sec2:base-isometry
 sec2:config	claim	1	thm:subpath
 intro:config	claim	1	thm:subpath
 thm:dimcor	theorem	1
@@ -39,7 +41,7 @@ concl:pca	claim	1	thm:dimcor
 gascuel1994:shift	claim	0
 gascuel1997:objective	claim	0
 sec5:dvi	claim	1
-sec5:drop	claim	1	gascuel1994:shift
+sec5:drop	claim	1	sec5:dvi,gascuel1994:shift
 sec5:segment	claim	1
 sec5:any-lambda	claim	1	thm:ortho
 sec5:f	claim	1

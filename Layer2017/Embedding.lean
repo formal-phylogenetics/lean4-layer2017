@@ -22,7 +22,7 @@ coordinate for each edge, and its first properties.
 * `proposition1`, `proposition1_fin` (`prop:diffv`, Proposition 1): `Ψ_{v₁} = R Ψ_{v₂} + a`, with `R`
   a reflection in some coordinates.
 * `exists_isometry_base`, `sqrtEmbeddingFin_reorder`, `signedSqrtEmbedding_eq`,
-  `exists_isometry_signed` (`sec2:choices`): the base node, the order of the edges and the signs of
+  `exists_isometry_signed` (`sec2:base-isometry`, `sec2:reorder`, `sec2:signs`): the base node, the order of the edges and the signs of
   the square roots change the image only by an isometry.
 * `finrank_vectorSpan_le`, `exists_configuration` (`sec2:config`): `n` nodes span an affine space
   of dimension at most `n − 1`, so they have a configuration in `ℝ^(n-1)` with distances `√d`.
@@ -47,6 +47,7 @@ theorem coordReflection_apply {ι : Type*} [Fintype ι] (S : Set ι) (x : Euclid
     (i : ι) : coordReflection S x i = if i ∈ S then -x i else x i := by
   by_cases h : i ∈ S <;> simp [coordReflection, LinearIsometryEquiv.piLpCongrRight, h]
 
+omit [Fintype V] in
 theorem sqrtEmbedding_apply (T : SimpleGraph V) (w : Sym2 V → ℝ) (v u : V) (e : T.edgeSet) :
     sqrtEmbedding T w v u e = if (e : Sym2 V) ∈ pathEdges T v u then √(w e) else 0 := by
   simp [sqrtEmbedding]
@@ -145,6 +146,7 @@ theorem fig1 {w : Sym2 (Fin 4) → ℝ} (h₁ : 0 ≤ w s(0, 1)) (h₂ : 0 ≤ w
       simp only [k₁, k₂, ↓reduceIte, add_zero]
   · rw [treeDist, p12, sum_pair ne]
 
+omit [Fintype V] in
 /-- **Lemma 1** (`lem:posneglemma`): the `e`-coordinate of `Ψ_v(v₁) − Ψ_v(v₂)` is `√w(e)` when
 `e ∈ P_{v,v₁}` and `e ∉ P_{v,v₂}`, `−√w(e)` when `e ∈ P_{v,v₂}` and `e ∉ P_{v,v₁}`, and `0`
 otherwise. -/
@@ -158,6 +160,7 @@ theorem lemma1 (T : SimpleGraph V) (w : Sym2 V → ℝ) (v v₁ v₂ : V) (e : T
   by_cases h₁ : (e : Sym2 V) ∈ pathEdges T v v₁ <;> by_cases h₂ : (e : Sym2 V) ∈ pathEdges T v v₂ <;>
     simp [h₁, h₂]
 
+omit [Fintype V] in
 /-- **Lemma 1** (`lem:posneglemma`), its last claim: the `e`-coordinate of `Ψ_v(v₁) − Ψ_v(v₂)` is
 nonzero exactly when `e ∈ P_{v₁,v₂}`. -/
 theorem lemma1_ne_zero (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v v₁ v₂ : V)
@@ -169,6 +172,7 @@ theorem lemma1_ne_zero (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v v�
   by_cases h₁ : (e : Sym2 V) ∈ pathEdges T v v₁ <;> by_cases h₂ : (e : Sym2 V) ∈ pathEdges T v v₂ <;>
     simp [h₁, h₂, hs.ne']
 
+omit [Fintype V] in
 /-- In the proof of Theorem 1 (`thm:subpath`): on an edge `e` of `P_{v₁,v₂}`, traversed from `d.fst`
 to `d.snd`, the `e`-coordinate of `Ψ_v(v₂) − Ψ_v(v₁)` is `√w(e)` if the base node `v` is on the side
 of `d.fst`, and `−√w(e)` if it is on the side of `d.snd`. -/
@@ -195,6 +199,7 @@ theorem coord_of_mem_pathDarts (hT : T.IsTree) (w : Sym2 V → ℝ) (v : V) {v�
   · have hv' : ¬ (T.deleteEdges {d.edge}).Reachable v d.fst := fun h => hv h.symm
     simp [hv, hv', k₁, k₂]
 
+omit [Fintype V] in
 /-- The coordinates of `Ψ_v(v₂) − Ψ_v(v₁)` vanish off `P_{v₁,v₂}` (Lemma 1). -/
 theorem coord_eq_zero (hT : T.IsTree) (w : Sym2 V → ℝ) (v v₁ v₂ : V) (e : T.edgeSet)
     (he : (e : Sym2 V) ∉ pathEdges T v₁ v₂) : (sqrtEmbedding T w v v₂ - sqrtEmbedding T w v v₁) e = 0 := by
@@ -282,6 +287,7 @@ theorem theorem1 (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v v₁ v�
         fun h => n₁ d (h.symm.trans hv.symm)
       simp [h₁, h₂]
 
+omit [Fintype V] in
 /-- **Theorem 1** (`thm:subpath`): the common subpath is oriented in the same direction in both
 paths, or oppositely, so that one of the two signs applies. -/
 theorem theorem1_orientation (hT : T.IsTree) (v₁ v₂ v₃ v₄ : V) :
@@ -325,14 +331,23 @@ theorem proposition1_spec (hT : T.IsTree) (w : Sym2 V → ℝ) (v₁ v₂ v : V)
       coordReflection {e : T.edgeSet | (e : Sym2 V) ∈ pathEdges T v₁ v₂} (sqrtEmbedding T w v₂ v) -
         coordReflection {e : T.edgeSet | (e : Sym2 V) ∈ pathEdges T v₁ v₂}
           (sqrtEmbedding T w v₂ v₁) := by
-  -- by Lemma 1, `Ψ_{v₁}(v) − Ψ_{v₁}(v₁) = R(Ψ_{v₂}(v) − Ψ_{v₂}(v₁))`, and `Ψ_{v₁}(v₁) = 0`
-  ext e
-  have hx := mem_pathEdges_iff_xor hT v₂ v₁ v e
-  rw [pathEdges_comm hT v₂ v₁] at hx
-  simp only [PiLp.sub_apply, coordReflection_apply, Set.mem_setOf_eq, sqrtEmbedding_apply,
-    pathEdges_self, Finset.notMem_empty]
-  by_cases h₁ : (e : Sym2 V) ∈ pathEdges T v₁ v₂ <;> by_cases h₂ : (e : Sym2 V) ∈ pathEdges T v₂ v <;>
-    simp_all [pathEdges_comm hT v₂ v₁]
+  -- from Lemma 1, `Ψ_{v₁}(v) − Ψ_{v₁}(v₁) = R(Ψ_{v₂}(v) − Ψ_{v₂}(v₁))`, where `R` changes the sign
+  -- of the `e`-coordinates with `e ∈ P_{v₁,v₂}`
+  have hsub : sqrtEmbedding T w v₁ v - sqrtEmbedding T w v₁ v₁ =
+      coordReflection {e : T.edgeSet | (e : Sym2 V) ∈ pathEdges T v₁ v₂}
+        (sqrtEmbedding T w v₂ v - sqrtEmbedding T w v₂ v₁) := by
+    ext e
+    rw [lemma1, coordReflection_apply, lemma1]
+    have hx := mem_pathEdges_iff_xor hT v₂ v₁ v e
+    rw [pathEdges_comm hT v₂ v₁] at hx
+    simp only [Set.mem_ofPred_eq, pathEdges_self, Finset.notMem_empty, pathEdges_comm hT v₂ v₁]
+    by_cases h₁ : (e : Sym2 V) ∈ pathEdges T v₁ v₂ <;>
+      by_cases h₂ : (e : Sym2 V) ∈ pathEdges T v₂ v <;> simp_all
+  -- and `Ψ_{v₁}(v₁) = 0`
+  have h₀ : sqrtEmbedding T w v₁ v₁ = 0 := by
+    ext e
+    simp [sqrtEmbedding_apply]
+  rw [← map_sub, ← hsub, h₀, sub_zero]
 
 /-- **Proposition 1** (`prop:diffv`): the maps `Ψ_{v₁}` and `Ψ_{v₂}` differ by coordinate
 reflections and a translation. -/
@@ -350,10 +365,10 @@ theorem proposition1_fin (hT : T.IsTree) (w : Sym2 V → ℝ)
   obtain ⟨S, a, h⟩ := proposition1 hT w v₁ v₂
   refine ⟨{i | o i ∈ S}, WithLp.toLp 2 fun i => a (o i), fun v => ?_⟩
   ext i
-  simp only [sqrtEmbeddingFin, PiLp.add_apply, coordReflection_apply, Set.mem_setOf_eq]
+  simp only [sqrtEmbeddingFin, PiLp.add_apply, coordReflection_apply, Set.mem_ofPred_eq]
   rw [h v, PiLp.add_apply, coordReflection_apply]
 
-/-- After Proposition 1 (`sec2:choices`): the choice of the base node only changes the image of the
+/-- After Proposition 1 (`sec2:base-isometry`): the choice of the base node only changes the image of the
 square root embedding by a Euclidean isometry. -/
 theorem exists_isometry_base (hT : T.IsTree) (w : Sym2 V → ℝ) (v₁ v₂ : V) :
     ∃ f : EuclideanSpace ℝ T.edgeSet ≃ᵃⁱ[ℝ] EuclideanSpace ℝ T.edgeSet,
@@ -364,7 +379,7 @@ theorem exists_isometry_base (hT : T.IsTree) (w : Sym2 V → ℝ) (v₁ v₂ : V
   rw [h v]
   simp [add_comm]
 
-/-- After Proposition 1 (`sec2:choices`): reordering the edges permutes the coordinates of
+/-- After Proposition 1 (`sec2:reorder`): reordering the edges permutes the coordinates of
 `ℝ^(m-1)`. -/
 theorem sqrtEmbeddingFin_reorder (T : SimpleGraph V) (w : Sym2 V → ℝ)
     (o o' : Fin (Fintype.card V - 1) ≃ T.edgeSet) :
@@ -378,18 +393,18 @@ def signedSqrtEmbedding (T : SimpleGraph V) (w : Sym2 V → ℝ) (ε : T.edgeSet
     EuclideanSpace ℝ T.edgeSet :=
   WithLp.toLp 2 fun e => if (e : Sym2 V) ∈ pathEdges T v u then ε e * √(w e) else 0
 
-/-- After Proposition 1 (`sec2:choices`): using negative square roots in some coordinates reflects
+/-- After Proposition 1 (`sec2:signs`): using negative square roots in some coordinates reflects
 the image in the coordinate hyperplanes of those coordinates. -/
 theorem signedSqrtEmbedding_eq (T : SimpleGraph V) (w : Sym2 V → ℝ) {ε : T.edgeSet → ℝ}
     (hε : ∀ e, ε e = 1 ∨ ε e = -1) (v u : V) :
     signedSqrtEmbedding T w ε v u = coordReflection {e | ε e = -1} (sqrtEmbedding T w v u) := by
   ext e
   rw [coordReflection_apply, sqrtEmbedding_apply]
-  simp only [signedSqrtEmbedding, Set.mem_setOf_eq]
-  by_cases hp : (e : Sym2 V) ∈ pathEdges T v u <;> rcases hε e with h | h <;> simp [hp, h] <;>
-    norm_num
+  simp only [signedSqrtEmbedding, Set.mem_ofPred_eq]
+  by_cases hp : (e : Sym2 V) ∈ pathEdges T v u <;> rcases hε e with h | h <;>
+    simp [hp, h, show (1 : ℝ) ≠ -1 by norm_num]
 
-/-- After Proposition 1 (`sec2:choices`): allowing for the choices of the base node and of the signs,
+/-- After Proposition 1 (`sec2:signs`): allowing for the choices of the base node and of the signs,
 the image is determined up to an isometry of Euclidean space. -/
 theorem exists_isometry_signed (hT : T.IsTree) (w : Sym2 V → ℝ) {ε ε' : T.edgeSet → ℝ}
     (hε : ∀ e, ε e = 1 ∨ ε e = -1) (hε' : ∀ e, ε' e = 1 ∨ ε' e = -1) (v v' : V) :

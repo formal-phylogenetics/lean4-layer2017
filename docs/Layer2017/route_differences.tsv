@@ -1,2 +1,10 @@
 # Differences between the routes of the formal proofs and those of the paper, each with its reason.
 # Columns: label, difference (-X: the paper uses X, the Lean proof does not; +X: the reverse), reason.
+thm:dimcor	+sec2:base-isometry	The proof takes the square root embedding with a base node in the set (`Let the square root embedding be given by Ψ_v`) and transfers the conclusion to any base node by the isometry of Proposition 1, which the paper's notation `Ψ = Ψ_v` leaves implicit.
+sec3:congruent	+thm:subpath	The remark applies to configurations with the distances of `Ψ(L)`, which are the square roots of the tree distances by Theorem 1; the proof uses this to transfer the affine independence of Theorem 2.
+fig:tet	+thm:subpath	The bound `n ≤ k + 1` transfers Theorem 2 to any configuration with the distances `√d`, which are those of `Ψ` by Theorem 1; the acute angles of the caption are dot products computed by Theorem 1.
+concl:pca	+thm:subpath	The rank of `H` is that of the Gram matrix of the centered configuration of Theorem 1, of rank `n − 1` by Theorem 2.
+sec4:psd	-fn:mds	The paper deduces that `H` is positive semidefinite from the existence of the configuration (Theorem 1) through multidimensional scaling theory; the proof shows that `H` is the Gram matrix of the centered configuration, which is the direction of that theory the claim uses. The full criterion is proved as `exists_configuration_iff_posSemidef` (`fn:mds`).
+sec5:drop	-gascuel1994:shift	The formal statement gives the shift between the two matrices (`isShift_njUpdateTilde`), which is the hypothesis of the result of Gascuel (1994); with it (`External.Gascuel1994.njCriterion_of_isShift`, `isShift_join`) the criterion picks the same pairs, now and later.
+sec5:any-lambda	+cor:ortho	For the joined taxa forming a generalized split, the orthogonality of Theorem 3 (a) that the paper invokes is that of Corollary 1 (a), which the proof uses.
+sec5:any-lambda	+sec3:four-point	The form for the matrices joined with two values of `λ` (`isShift_join_lambda`) uses the four-point equality of the split, which is the orthogonality of Corollary 1 written with distances.

@@ -34,12 +34,15 @@ open scoped Classical
 
 variable {V X : Type*} [Fintype V] [Fintype X] {T : SimpleGraph V} {φ : X → V}
 
+omit [Fintype V] [Fintype X] in
 theorem edgeSide_eq (T : SimpleGraph V) (φ : X → V) (e : Sym2 V) (x : X) :
     edgeSide T φ e x = Phylogenetics.SplitsEquivalence.edgeSide T φ e x := rfl
 
+omit [Fintype V] [Fintype X] in
 theorem splitSides_eq (T : SimpleGraph V) (φ : X → V) :
     splitSides T φ = Phylogenetics.SplitsEquivalence.splitSides T φ := rfl
 
+omit [Fintype X] in
 /-- A phylogenetic tree on a nonempty set of taxa with no node of degree two is an `X`-tree of the
 library. -/
 theorem IsPhyloTree.isXTree [Nonempty X] (hT : IsPhyloTree T φ) (h2 : ∀ v, T.degree v ≠ 2) :
@@ -67,8 +70,8 @@ it. -/
 def splitWeight (T : SimpleGraph V) (φ : X → V) (w : Sym2 V → ℝ) (A : Finset X) : ℝ :=
   ∑ e ∈ T.edgeFinset with (∃ x, (A : Set X) = edgeSide T φ e x), w e
 
-/-- The sides of the splits of a phylogenetic tree on at least two taxa form a split family. -/
-theorem isSplitFamily_splitFamily (hT : IsPhyloTree T φ) (hX : 2 ≤ Fintype.card X) :
+/-- The sides of the splits of a phylogenetic tree form a split family. -/
+theorem isSplitFamily_splitFamily (hT : IsPhyloTree T φ) :
     Phylogenetics.IsSplitFamily (splitFamily T φ) := by
   have hS := IsPhyloTree.isSplitSystem hT
   have hC := pairwiseCompatible_splitSides (φ := φ) hT.1
@@ -103,7 +106,7 @@ theorem isSplitFamily_splitFamily (hT : IsPhyloTree T φ) (hX : 2 ≤ Fintype.ca
 
 theorem isUnrootedTree_splitFamily (hT : IsPhyloTree T φ) (hX : 2 ≤ Fintype.card X) :
     Phylogenetics.IsUnrootedTree (splitFamily T φ) :=
-  (Phylogenetics.isUnrootedTree_iff hX _).2 (isSplitFamily_splitFamily hT hX)
+  (Phylogenetics.isUnrootedTree_iff hX _).2 (isSplitFamily_splitFamily hT)
 
 /-- The tree distance between two taxa is the library's tree metric of the sides of the splits, each
 with its length. -/

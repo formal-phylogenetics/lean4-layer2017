@@ -264,6 +264,7 @@ theorem exists_factorization (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e)
   (doublyCentered_posSemidef hT hw φ).exists_eq_transpose_mul_of_mulVec_eq_zero
     (doublyCentered_mulVec_one _)
 
+omit [Fintype X] in
 /-- Section 4 (`sec4:unique-Q`): `(QX)ᵀ(QX) = XᵀX` for an orthogonal matrix `Q`. -/
 theorem gram_orthogonal_mul {k : Type*} [Fintype k] [DecidableEq k] (M : Matrix k X ℝ)
     {Q : Matrix k k ℝ} (hQ : Q ∈ orthogonalGroup k ℝ) : (Q * M)ᵀ * (Q * M) = Mᵀ * M := by
@@ -276,9 +277,10 @@ theorem exists_orthogonal_of_gram_eq {k : ℕ} {M M' : Matrix (Fin k) X ℝ} (h 
     ∃ Q ∈ orthogonalGroup (Fin k) ℝ, M' = Q * M :=
   exists_mem_orthogonalGroup_of_transpose_mul_eq h
 
+omit [Fintype V] in
 /-- Section 4 (`sec4:columns`): the columns of a factor `X` of `H` give points realizing the point
 configuration of the taxa: their distances are the square roots of the tree distances. -/
-theorem dist_columns (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (φ : X → V)
+theorem dist_columns (hT : T.IsTree) (φ : X → V)
     {k : Type*} [Fintype k] {M : Matrix k X ℝ} (hM : doublyCentered (distMatrix T w φ) = Mᵀ * M)
     (x y : X) : dist (column M x) (column M y) = √(treeDist T w (φ x) (φ y)) := by
   have h := dist_column_sq M x y
@@ -297,6 +299,7 @@ theorem sum_columns {k : Type*} [Fintype k] (D : Matrix X X ℝ) {M : Matrix k X
   simp only [mulVec, dotProduct, mul_one, Pi.zero_apply] at this
   simp [column, WithLp.ofLp_sum, this]
 
+omit [Fintype X] in
 /-- Section 4 (`sec4:rotation`): the indeterminacy of `X` up to `Q` reflects that distances within the
 configuration are preserved by rotation and reflection. -/
 theorem dist_columns_orthogonal_mul {k : Type*} [Fintype k] [DecidableEq k] (M : Matrix k X ℝ)

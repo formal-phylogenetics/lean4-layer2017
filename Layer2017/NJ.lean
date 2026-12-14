@@ -34,7 +34,7 @@ dissimilarities `δ_{ij} = ‖z_i − z_j‖²` of a point configuration:
   metric, the closest point of the segment to the convex span of the other points is the closest
   point to their centroid, so BIONJ and the third algorithm produce the same `λ`.
 * `norm_sum_smul_eq` (`sec5:layer2014`): the objective `g` is expressed by the dissimilarities.
-* `inner_sub_eq_zero_of_split`, `fig3_not_orthogonal` (`fig:bionj`, Figure 3): the segment
+* `fig3_orthogonal`, `fig3_not_orthogonal` (`fig:bionj`, Figure 3): the segment
   `Ψ(x₁)Ψ(x₂)` is orthogonal to all directions of the polyhedron of the other taxa; the caption says
   so of the segment from `p` to the centroid too, which is false: on a quartet tree the dot product
   is `1/2`, computed from the Gram matrix of `Ψ_4` (`inner_sqrtEmbedding`).
@@ -58,6 +58,7 @@ def segmentPoint (z : ι → E) (x₁ x₂ : ι) (l : ℝ) : E := l • z x₁ +
 /-- The alternative formula `δ̃_{vi} = ‖λz₁ + (1 − λ)z₂ − z_i‖²`. -/
 def njUpdateTilde (z : ι → E) (x₁ x₂ : ι) (l : ℝ) (i : ι) : ℝ := ‖segmentPoint z x₁ x₂ l - z i‖ ^ 2
 
+omit [Fintype ι] in
 /-- Section 5 (`sec5:dvi`): the formula (2) for the dissimilarities of a configuration,
 `δ_{vi} = λ‖z₁ − z_i‖² + (1 − λ)‖z₂ − z_i‖² = ‖λz₁ + (1 − λ)z₂ − z_i‖² + λ(1 − λ)‖z₁ − z₂‖²`. -/
 theorem njUpdate_eq (z : ι → E) (x₁ x₂ : ι) (l : ℝ) (i : ι) :
@@ -69,12 +70,14 @@ theorem njUpdate_eq (z : ι → E) (x₁ x₂ : ι) (l : ℝ) (i : ι) :
     real_inner_comm (z x₁) (z x₂), real_inner_comm (z x₁) (z i), real_inner_comm (z x₂) (z i)]
   ring
 
+omit [Fintype ι] in
 /-- Section 5 (`sec5:drop`): the last term is independent of `i`. -/
 theorem njUpdate_sub_njUpdateTilde (z : ι → E) (x₁ x₂ : ι) (l : ℝ) (i : ι) :
     njUpdate (sqDist z) x₁ x₂ l i - njUpdateTilde z x₁ x₂ l i = l * (1 - l) * ‖z x₁ - z x₂‖ ^ 2 := by
   rw [njUpdate_eq, njUpdateTilde]
   ring
 
+omit [Fintype ι] in
 /-- Section 5 (`sec5:drop`): dropping the last term leads to the same tree topology: after the join,
 the two matrices differ by a constant added to the dissimilarities of the new node, which does not
 affect the later behavior of the criterion (Gascuel 1994). -/
@@ -97,6 +100,7 @@ theorem isShift_njUpdateTilde (z : ι → E) {x₁ x₂ v : ι} (l : ℝ) (S : F
       linarith [key i]
     · simp [hi, hj]
 
+omit [Fintype ι] in
 /-- Section 5 (`sec5:segment`): the point `λz₁ + (1 − λ)z₂` lies on the segment between `z₁` and
 `z₂`, at proportion `λ` of the way from `z₂` to `z₁`. -/
 theorem dist_segmentPoint (z : ι → E) (x₁ x₂ : ι) {l : ℝ} (h0 : 0 ≤ l) (h1 : l ≤ 1) :
@@ -112,6 +116,7 @@ theorem dist_segmentPoint (z : ι → E) (x₁ x₂ : ι) {l : ℝ} (h0 : 0 ≤ 
     Real.norm_of_nonneg h0, Real.norm_of_nonneg (sub_nonneg.2 h1)]
   exact ⟨rfl, rfl⟩
 
+omit [Fintype ι] in
 /-- Section 5 (`sec5:any-lambda`): `δ̃_{vi}(λ₁) − δ̃_{vi}(λ₂) =
 ((λ₁ − λ₂)z₁ − (λ₁ − λ₂)z₂) · ((λ₁ + λ₂)z₁ + (2 − λ₁ − λ₂)z₂ − 2z_i)`. -/
 theorem njUpdateTilde_sub (z : ι → E) (x₁ x₂ : ι) (l₁ l₂ : ℝ) (i : ι) :
@@ -123,6 +128,7 @@ theorem njUpdateTilde_sub (z : ι → E) (x₁ x₂ : ι) (l₁ l₂ : ℝ) (i :
     real_inner_comm (z x₁) (z x₂), real_inner_comm (z x₁) (z i), real_inner_comm (z x₂) (z i)]
   ring
 
+omit [Fintype ι] in
 /-- Section 5 (`sec5:any-lambda`): `(δ̃_{vi}(λ₁) − δ̃_{vi}(λ₂)) − (δ̃_{vj}(λ₁) − δ̃_{vj}(λ₂)) =
 (λ₁ − λ₂)(z₁ − z₂) · 2(z_j − z_i)`. The paper prints `2(z_i − z_j)` [sic], which has the opposite
 sign; the step only uses that the product vanishes. -/
@@ -137,27 +143,46 @@ theorem njUpdateTilde_sub_sub (z : ι → E) (x₁ x₂ : ι) (l₁ l₂ : ℝ) 
 
 variable {V X : Type*} [Fintype V] [Fintype X] {T : SimpleGraph V} {w : Sym2 V → ℝ}
 
-/-- Figure 3 (`fig:bionj`), and Theorem 3 (a) as Section 5 uses it: when `{x₁, x₂}` is a generalized
-split of the tree (as a cherry is), for any configuration `z` of the taxa with the dissimilarities
-of the tree metric, the segment `z₁z₂` is orthogonal to all directions `z_i − z_j` among the other
-taxa. -/
+/-- Corollary 1 (a), as Section 5 uses it: when `{x₁, x₂}` is a generalized split of the tree (as a
+cherry is), for any configuration `z` of the taxa with the dissimilarities of the tree metric, the
+segment `z₁z₂` is orthogonal to all directions `z_i − z_j` among the other taxa. The dot products of
+differences are determined by the distances, so they are those of the square root embedding, whose
+spans are orthogonal by Corollary 1. -/
 theorem inner_sub_eq_zero_of_split {φ : X → V} (hT : IsPhyloTree T φ)
     (hw : ∀ e ∈ T.edgeSet, 0 < w e) {z : X → E}
     (hz : ∀ x y, ‖z x - z y‖ ^ 2 = treeDist T w (φ x) (φ y)) {x₁ x₂ : X}
     (hs : IsGeneralizedSplit T φ {x₁, x₂}) {i j : X} (hi : i ∉ ({x₁, x₂} : Set X))
     (hj : j ∉ ({x₁, x₂} : Set X)) : ⟪z x₁ - z x₂, z i - z j⟫ = 0 := by
-  -- the four-point equality `d(x₁, i) + d(x₂, j) = d(x₁, j) + d(x₂, i)` of the split
-  have h4 := (four_point hT hw hs (x₁ := x₁) (x₂ := x₂) (Set.mem_insert _ _)
-    (Set.mem_insert_of_mem _ (Set.mem_singleton _)) hi hj).2
-  -- polarization: `⟪a − b, c − d⟫ = ½ (‖a − d‖² + ‖b − c‖² − ‖a − c‖² − ‖b − d‖²)`
-  have key : ⟪z x₁ - z x₂, z i - z j⟫ = (‖z x₁ - z j‖ ^ 2 + ‖z x₂ - z i‖ ^ 2 -
-      ‖z x₁ - z i‖ ^ 2 - ‖z x₂ - z j‖ ^ 2) / 2 := by
-    simp only [← real_inner_self_eq_norm_sq, inner_sub_left, inner_sub_right,
-      real_inner_comm (z x₁) (z i), real_inner_comm (z x₂) (z i), real_inner_comm (z x₁) (z j),
-      real_inner_comm (z x₂) (z j)]
-    ring
-  rw [key, hz, hz, hz, hz]
-  linarith
+  obtain ⟨hn₁, hn₂⟩ := IsGeneralizedSplit.nonempty hs
+  have hortho := (corollary1 hT hw (φ x₁) hn₁ hn₂).1.1 hs
+  have hz' : ⟪z x₁ - z x₂, z i - z j⟫ =
+      ⟪sqrtEmbedding T w (φ x₁) (φ x₁) - sqrtEmbedding T w (φ x₁) (φ x₂),
+        sqrtEmbedding T w (φ x₁) (φ i) - sqrtEmbedding T w (φ x₁) (φ j)⟫ := by
+    have e₁ := norm_sub_sq_four_eq (z x₁) (z x₂) (z j) (z i)
+    have e₂ := norm_sub_sq_four_eq (sqrtEmbedding T w (φ x₁) (φ x₁))
+      (sqrtEmbedding T w (φ x₁) (φ x₂)) (sqrtEmbedding T w (φ x₁) (φ j))
+      (sqrtEmbedding T w (φ x₁) (φ i))
+    rw [hz, hz, hz, hz] at e₁
+    rw [norm_sub_sq_sqrtEmbedding hT.1 hw, norm_sub_sq_sqrtEmbedding hT.1 hw,
+      norm_sub_sq_sqrtEmbedding hT.1 hw, norm_sub_sq_sqrtEmbedding hT.1 hw] at e₂
+    linarith
+  rw [hz']
+  exact hortho.inner_eq
+    (vsub_mem_vectorSpan ℝ (Set.mem_image_of_mem _ (Set.mem_insert _ _))
+      (Set.mem_image_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))))
+    (vsub_mem_vectorSpan ℝ (Set.mem_image_of_mem _ hi) (Set.mem_image_of_mem _ hj))
+
+/-- **Figure 3** (`fig:bionj`): "The two line segments drawn here would then be orthogonal to all
+directions in that polyhedron". For the segment `Ψ(x₁)Ψ(x₂)` this holds: when `{x₁, x₂}` is a
+generalized split, it is orthogonal to the directions `Ψ(x_i) − Ψ(x_j)` of the polyhedron of the other
+taxa. For the segment from `p` to the centroid it fails (`fig3_not_orthogonal`). -/
+theorem fig3_orthogonal {φ : X → V} (hT : IsPhyloTree T φ) (hw : ∀ e ∈ T.edgeSet, 0 < w e)
+    (v : V) {x₁ x₂ : X} (hs : IsGeneralizedSplit T φ {x₁, x₂}) {i j : X}
+    (hi : i ∉ ({x₁, x₂} : Set X)) (hj : j ∉ ({x₁, x₂} : Set X)) :
+    ⟪sqrtEmbedding T w v (φ x₁) - sqrtEmbedding T w v (φ x₂),
+      sqrtEmbedding T w v (φ i) - sqrtEmbedding T w v (φ j)⟫ = 0 :=
+  inner_sub_eq_zero_of_split hT hw (fun x y => norm_sub_sq_sqrtEmbedding hT.1 hw v (φ x) (φ y)) hs
+    hi hj
 
 /-- Section 5 (`sec5:any-lambda`): for a tree metric, when `x₁` and `x₂` form a generalized split,
 `δ_{vi}(λ₁) − δ_{vi}(λ₂)` does not depend on `i`. -/
@@ -310,6 +335,7 @@ theorem isMinOn_bionjObjective_iff (z : ι → E) {x₁ x₂ : ι} (h : x₁ ≠
   refine forall₂_congr fun l' _ => ⟨fun h => le_of_mul_le_mul_left (by linarith) hpos,
     fun h => by nlinarith⟩
 
+omit [Fintype ι] in
 /-- Section 5 (`sec5:variance`): the terms of the objective (3) are the variances of the `δ_{vi}` in
 the model of Gascuel (1997), where the variance of `δ_{ij}` is estimated by `δ_{ij}` and the
 covariance of `δ_{1i}` and `δ_{2i}` is `½ (δ_{1i} + δ_{2i} − δ_{12})`. -/

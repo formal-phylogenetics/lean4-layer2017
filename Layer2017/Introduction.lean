@@ -59,6 +59,7 @@ share. -/
 def rootCovariance (T : SimpleGraph V) (w : Sym2 V → ℝ) (ρ : V) (φ : X → V) : Matrix X X ℝ :=
   Matrix.of fun x y => ∑ e ∈ pathEdges T ρ (φ x) ∩ pathEdges T ρ (φ y), w e
 
+omit [Fintype X] in
 /-- `Σ` is the Gram matrix of the square root embedding with base node the root. -/
 theorem rootCovariance_eq_inner (hw : ∀ e ∈ T.edgeSet, 0 < w e) (ρ : V) (φ : X → V) (x y : X) :
     rootCovariance T w ρ φ x y = ⟪sqrtEmbedding T w ρ (φ x), sqrtEmbedding T w ρ (φ y)⟫ := by
@@ -133,6 +134,7 @@ theorem rootCovariance_ne :
     · rintro rfl
       simp
 
+omit [Fintype V] in
 /-- Footnote 1 (`fn:h-eq`): the correct relationship `H = F Σ F`, for any root. -/
 theorem doublyCentered_eq (hT : T.IsTree) (w : Sym2 V → ℝ) (ρ : V) (φ : X → V) :
     doublyCentered (distMatrix T w φ) =
@@ -158,6 +160,7 @@ theorem rank_doublyCentered (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) 
   rw [doublyCentered_eq_gram _ (distMatrix_eq_dist_sq hT hw φ (φ x₀)), rank_gram]
   exact (affineIndependent_sqrtEmbedding_comp hT hw hφ (φ x₀)).finrank_span_range_sub_centroid
 
+omit [Fintype X] in
 /-- Introduction (`intro:config`): the points `Ψ(x_i)` of the taxa have distances exactly the square
 roots of the tree distances between the taxa. -/
 theorem exists_configuration_sqrt (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (φ : X → V) :

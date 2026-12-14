@@ -32,6 +32,7 @@ intersections of their sides is empty. -/
 def Compatible (A B : Set X) : Prop :=
   A ∩ B = ∅ ∨ A ∩ Bᶜ = ∅ ∨ Aᶜ ∩ B = ∅ ∨ Aᶜ ∩ Bᶜ = ∅
 
+omit [Fintype V] [Fintype X] in
 /-- A generalized split is compatible with every split of `T`. -/
 theorem compatible_of_isGeneralizedSplit {X₁ : Set X} (h : IsGeneralizedSplit T φ X₁) :
     ∀ B ∈ splitSides T φ, Compatible X₁ B := by
@@ -59,6 +60,7 @@ theorem isGeneralizedSplit_of_compatible (hT : IsPhyloTree T φ) {X₁ : Set X} 
   exact ⟨k, T', φ', hT', fun B hB => hsub (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ hB)),
     hsub (Set.mem_insert _ _)⟩
 
+omit [Fintype X] in
 /-- A bipartition of the taxa is compatible with every split of `T` exactly when the minimal
 spanning trees of its two parts have no edge in common. -/
 theorem spanEdges_disjoint_iff_compatible (hT : IsPhyloTree T φ) (X₁ : Set X) :
@@ -95,6 +97,7 @@ theorem spanEdges_disjoint_iff_compatible (hT : IsPhyloTree T φ) (X₁ : Set X)
       · exact h d ⟨hd, fun h' => hcd' (by have := (hmem d).1 h'; tauto)⟩
       · exact h c ⟨hc, fun h' => hac ((hmem c).1 h')⟩
 
+omit [Fintype V] [Fintype X] in
 /-- The sides of a generalized split are nonempty. -/
 theorem IsGeneralizedSplit.nonempty {X₁ : Set X} (h : IsGeneralizedSplit T φ X₁) :
     X₁.Nonempty ∧ X₁ᶜ.Nonempty := by
