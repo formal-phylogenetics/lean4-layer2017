@@ -277,7 +277,7 @@ theorem theorem1 (hT : T.IsTree) (hw : ∀ e ∈ T.edgeSet, 0 < w e) (v v₁ v�
     have hs := coord_of_mem_pathDarts hT w v (hopp d hd h₃₄)
     simp only [SimpleGraph.Dart.edge_symm, SimpleGraph.Dart.fst_symm] at hs
     rw [hs, coord_of_mem_pathDarts hT w v hd]
-    rcases Phylogenetics.SplitsEquivalence.reachable_deleteEdges_or hT.connected d.fst d.snd v
+    rcases SimpleGraph.Connected.reachable_or_reachable_deleteEdges hT.connected d.fst d.snd v
       with hv | hv
     · have h₁ : (T.deleteEdges {d.edge}).Reachable v d.fst := hv.symm
       have h₂ : ¬ (T.deleteEdges {d.edge}).Reachable v d.snd := fun h => n₁ d (hv.trans h)

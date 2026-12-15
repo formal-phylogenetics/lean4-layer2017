@@ -90,7 +90,7 @@ theorem IsPhyloTree.exists_compl_edgeSide (hT : IsPhyloTree T φ) {e : Sym2 V}
     refine ⟨y, Phylogenetics.SplitsEquivalence.sideOf_compl hT.1 hab fun h => ?_⟩
     exact Phylogenetics.SplitsEquivalence.not_reachable_deleteEdges hT.1.2 hab
       (hx.trans (h.trans hy.symm))
-  rcases Phylogenetics.SplitsEquivalence.reachable_deleteEdges_or hT.1.1 a b (φ x) with h | h
+  rcases SimpleGraph.Connected.reachable_or_reachable_deleteEdges hT.1.1 a b (φ x) with h | h
   · exact key hab h
   · rw [Sym2.eq_swap]
     exact key hab.symm (by rwa [Sym2.eq_swap])

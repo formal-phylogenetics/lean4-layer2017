@@ -134,16 +134,16 @@ theorem mem_pathDarts_iff (hT : T.IsTree) (d : T.Dart) {v u : V} :
       (T.deleteEdges {d.edge}).Reachable v d.fst ∧ (T.deleteEdges {d.edge}).Reachable d.snd u := by
   refine ⟨fun hd => ?_, fun h => mem_pathDarts_of_reachable hT d h.1 h.2⟩
   have hsep := ((mem_pathEdges_iff hT).1 (edge_mem_pathEdges_of_mem_pathDarts hd)).2
-  rcases Phylogenetics.SplitsEquivalence.reachable_deleteEdges_or hT.connected d.fst d.snd v
+  rcases SimpleGraph.Connected.reachable_or_reachable_deleteEdges hT.connected d.fst d.snd v
     with hv | hv
   · refine ⟨hv.symm, ?_⟩
-    rcases Phylogenetics.SplitsEquivalence.reachable_deleteEdges_or hT.connected d.fst d.snd u
+    rcases SimpleGraph.Connected.reachable_or_reachable_deleteEdges hT.connected d.fst d.snd u
       with hu | hu
     · exact absurd (hv.symm.trans hu) hsep
     · exact hu
   · exfalso
     have hu : (T.deleteEdges {d.edge}).Reachable d.fst u := by
-      rcases Phylogenetics.SplitsEquivalence.reachable_deleteEdges_or hT.connected d.fst d.snd u
+      rcases SimpleGraph.Connected.reachable_or_reachable_deleteEdges hT.connected d.fst d.snd u
         with hu | hu
       · exact hu
       · exact absurd (hv.symm.trans hu) hsep
@@ -179,7 +179,7 @@ theorem sep_iff_reachable (hT : T.IsTree) {p q : V} (hpq : T.Adj p q) (x y : V) 
   have hpq' : ¬ R p q :=
     Phylogenetics.SplitsEquivalence.not_reachable_deleteEdges hT.isAcyclic hpq
   have key : ∀ x, (R p x ∧ ¬ R q x) ∨ (R q x ∧ ¬ R p x) := fun x => by
-    rcases Phylogenetics.SplitsEquivalence.reachable_deleteEdges_or hT.connected p q x with h | h
+    rcases SimpleGraph.Connected.reachable_or_reachable_deleteEdges hT.connected p q x with h | h
     · exact Or.inl ⟨h, fun h' => hpq' (h.trans h'.symm)⟩
     · exact Or.inr ⟨h, fun h' => hpq' (h'.trans h.symm)⟩
   simp only [Sep]
@@ -278,7 +278,7 @@ theorem exists_median [Finite V] (hT : T.IsTree) (a b c : V) :
       induction e using Sym2.ind with
       | _ p q =>
       have hc : ∃ y, ¬ (T.deleteEdges {s(p, q)}).Reachable x y := by
-        rcases reachable_deleteEdges_or hT.connected p q x with hx | hx
+        rcases hT.connected.reachable_or_reachable_deleteEdges p q x with hx | hx
         · exact ⟨q, fun h => not_reachable_deleteEdges hT.isAcyclic he (hx.trans h)⟩
         · exact ⟨p, fun h => not_reachable_deleteEdges hT.isAcyclic he (h.symm.trans hx.symm)⟩
       obtain ⟨y, hy⟩ := hc

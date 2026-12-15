@@ -55,7 +55,7 @@ theorem IsPhyloTree.isXTree [Nonempty X] (hT : IsPhyloTree T φ) (h2 : ∀ v, T.
     have hx : T.degree (φ x) = 1 := (hT.2.2 _).1 ⟨x, rfl⟩
     have hne : v ≠ φ x := fun h => by rw [← h, h0] at hx; exact absurd hx (by decide)
     obtain ⟨n, hn, -⟩ :=
-      Phylogenetics.SplitsEquivalence.exists_adj_reachable_deleteEdges hT.1.1 hne
+      SimpleGraph.Connected.exists_adj_reachable_deleteEdges hT.1.1 hne
     have hpos : 0 < (T.neighborSet v).ncard := (Set.ncard_pos (Set.toFinite _)).2 ⟨n, hn⟩
     rw [SimpleGraph.ncard_neighborSet] at hpos
     omega
