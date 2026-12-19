@@ -80,7 +80,7 @@ related_formalizations:
     note: "The library of the collection, which this formalization requires: the Splits Equivalence Theorem, split families and tree metrics, and Buneman's theorem that the distances between the taxa determine the tree."
   - id: "https://github.com/formal-phylogenetics/lean4-depp"
     relationship: "other"
-    note: "The formalization of DEPP in the same collection states and proves, for its own use, the part of Definition 1, Lemma 1, Theorem 1 and Theorem 2 of this paper that concerns the taxa, on the split families of the library Phylogenetics (Theorem 2 by the pendant-edge coordinates, without induction). This formalization covers all nodes and the whole paper, and did not use that code."
+    note: "The formalization of DEPP in the same collection requires this one: it proves Theorem 2 and the remark after it from this formalization's theorems, through a bridge from the split families of the library Phylogenetics to trees, and keeps its own proofs of Lemma 1, Theorem 1 and the configuration of the taxa, which it states for any complement-closed family of splits."
 
 status:
   scope: >-
